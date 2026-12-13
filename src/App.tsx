@@ -1,0 +1,130 @@
+import { useState } from "react";
+
+const cocktails = [
+  {
+    name: "Blood Moon",
+    subtitle: "The after-dark pour",
+    spirit: "Vodka-based signature cocktail",
+    price: "₹2,099",
+    description: "Deep in character, made for evenings that turn into stories.",
+    tone: "blood",
+    number: "01",
+  },
+  {
+    name: "Electric Dusk",
+    subtitle: "The sunset spark",
+    spirit: "Gin-based signature cocktail",
+    price: "₹1,799",
+    description: "Bright in spirit, with the energy of a gathering in full swing.",
+    tone: "electric",
+    number: "02",
+  },
+];
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <div className="topline">CRAFTED COCKTAILS <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
+      <header className="site-header">
+        <a className="wordmark" href="#home" aria-label="Barrel Tender home">
+          <span className="wordmark-main">BARREL TENDER</span>
+          <span className="wordmark-sub">CRAFTED MEMORIES</span>
+        </a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+          {menuOpen ? "CLOSE" : "MENU"} <span>{menuOpen ? "×" : "+"}</span>
+        </button>
+        <nav className={menuOpen ? "navigation navigation-open" : "navigation"}>
+          <a href="#story" onClick={closeMenu}>Our Story</a>
+          <a href="#cocktails" onClick={closeMenu}>Cocktails</a>
+          <a href="#experience" onClick={closeMenu}>The Experience</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+          <a className="nav-button" href="#cocktails" onClick={closeMenu}>Explore the pours <span>↗</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-grain" />
+          <div className="hero-content">
+            <p className="kicker"><span /> THE ART OF A GOOD GATHERING</p>
+            <h1>Make room<br />for <em>memories.</em></h1>
+            <p className="hero-copy">Thoughtfully crafted cocktails for the moments<br className="desktop-break" /> that deserve to be remembered.</p>
+            <a className="gold-button" href="#cocktails">Discover our cocktails <span>↗</span></a>
+          </div>
+          <div className="hero-caption"><span>BARREL TENDER · EST. FOR THE MOMENT</span><span>01 — THE SIGNATURE COLLECTION</span></div>
+          <div className="hero-stamp">BT<br/><small>CRAFTED</small></div>
+        </section>
+
+        <section className="story section" id="story">
+          <div className="section-label">01 / OUR POINT OF VIEW</div>
+          <div className="story-layout">
+            <h2>Good evenings<br />deserve <em>great pours.</em></h2>
+            <div className="story-copy">
+              <p>We believe the best gatherings are never just about what is in the glass. They are about the people around it, the conversations that linger and the memories that follow.</p>
+              <p>Barrel Tender brings a considered cocktail experience to your table, so you can spend less time hosting and more time being there.</p>
+              <a className="underlink" href="#experience">Discover the experience <span>↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="collection section" id="cocktails">
+          <div className="collection-head">
+            <div><div className="section-label">02 / THE SIGNATURE COLLECTION</div><h2>Two moods.<br/><em>One good night.</em></h2></div>
+            <p>Meet the signature pours<br/>from Barrel Tender.</p>
+          </div>
+          <div className="cocktail-grid">
+            {cocktails.map((drink) => (
+              <article className={`cocktail-card ${drink.tone}`} key={drink.name}>
+                <div className="cocktail-visual">
+                  <div className="visual-number">{drink.number}</div>
+                  <div className="halo halo-one" /><div className="halo halo-two" />
+                  <div className="drink-glass"><div className="drink-liquid" /><div className="drink-highlight" /></div>
+                  <div className="visual-caption">{drink.subtitle}</div>
+                </div>
+                <div className="cocktail-details">
+                  <p className="spirit">{drink.spirit}</p>
+                  <h3>{drink.name}</h3>
+                  <p className="drink-description">{drink.description}</p>
+                  <div className="card-bottom"><strong>{drink.price}</strong><a href="#contact" aria-label={`Enquire about ${drink.name}`}>ENQUIRE <span>↗</span></a></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="collection-note">For availability and ordering, contact the Barrel Tender team.</p>
+        </section>
+
+        <section className="experience section" id="experience">
+          <div className="experience-inner">
+            <div className="section-label light-label">03 / THE BARREL TENDER EXPERIENCE</div>
+            <h2>Be there for<br/><em>the good part.</em></h2>
+            <p>A thoughtful pour. Your favourite people. A little more time to enjoy it all. That is the Barrel Tender feeling.</p>
+            <a className="outline-button" href="#contact">Bring us to your gathering <span>↗</span></a>
+          </div>
+          <div className="experience-side-note">POUR / CONNECT / REMEMBER</div>
+        </section>
+
+        <section className="contact section" id="contact">
+          <div className="section-label">04 / START A CONVERSATION</div>
+          <div className="contact-layout">
+            <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For enquiries, collaborations and all things cocktail, get in touch with our team.</p></div>
+            <div className="contact-panel">
+              <a href="mailto:info.barreltender@gmail.com"><span>EMAIL</span><strong>info.barreltender@gmail.com</strong><b>↗</b></a>
+              <a href="tel:+919482769987"><span>RAGHAV INNANI</span><strong>+91 94827 69987</strong><b>↗</b></a>
+              <a href="tel:+918431572165"><span>LOKESH BARADIA</span><strong>+91 84315 72165</strong><b>↗</b></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARREL TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
+        <span className="footer-copy">© {new Date().getFullYear()} BARREL TENDER. ALL RIGHTS RESERVED.</span>
+        <a className="back-top" href="#home">BACK TO TOP ↑</a>
+      </footer>
+      <div className="legal-note">Please enjoy responsibly. Product availability and applicable local regulations may vary.</div>
+    </>
+  );
+}
