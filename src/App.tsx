@@ -32,7 +32,7 @@ export default function App() {
       <div className="topline">CRAFTED COCKTAILS <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Barrel Tender home">
-          <span className="wordmark-main">BARREL TENDER</span>
+          <span className="wordmark-main">BARrel TENDER</span>
           <span className="wordmark-sub">CRAFTED MEMORIES</span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
@@ -132,7 +132,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARREL TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
+        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
         <span className="footer-copy">© {new Date().getFullYear()} BARREL TENDER. ALL RIGHTS RESERVED.</span>
         <a className="back-top" href="#home">BACK TO TOP ↑</a>
       </footer>
