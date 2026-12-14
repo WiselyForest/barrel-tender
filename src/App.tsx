@@ -56,7 +56,7 @@ export default function App() {
 
       <main>
         <section className="hero" id="home">
-          <img className="hero-photo" src="/images/blood-moon.webp" alt="Barrel Tender Blood Moon spicy cherry vodka punch dispenser" />
+          <img className="hero-photo" src="/images/barrel-tender-hero.webp" alt="Blood Moon and Electric Dusk cocktails styled together for Barrel Tender" />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="kicker"><span /> PREMIUM COCKTAIL EXPERIENCES</p>
