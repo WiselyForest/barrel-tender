@@ -71,3 +71,14 @@
 .order-saved p{font-size:10px;line-height:1.6}
 .order-saved a{display:inline-block;margin-top:8px;color:#705332;font-size:9px;letter-spacing:1px;text-decoration:underline}
 @media(max-width:800px){.header-cart{align-self:stretch}.cart-drawer{padding:25px 20px}.floating-cart{right:14px;bottom:14px}}
+
+/* Payment QR: crisp, readable and scannable */
+.cart-backdrop{background:rgba(23,17,15,.28)}
+.payment-qr-card{border:1px solid #d8c9b4;background:#fffdf9;padding:24px 18px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:10px}
+.payment-qr-card .payment-eyebrow{font-size:8px;letter-spacing:1.8px;color:#92764f}
+.payment-qr-card h3{font:26px "Playfair Display",serif;font-weight:400;margin:0;color:#241e1d}
+.payment-qr-image{display:block;width:min(100%,330px);height:auto;object-fit:contain;background:#fff;padding:5px;image-rendering:auto}
+.payment-qr-card>strong{font:19px "Playfair Display",serif;font-weight:400;color:#241e1d}
+.payment-qr-card .payment-upi-id{font-size:12px;font-weight:600;letter-spacing:.4px;color:#8a2735;margin:0}
+.payment-qr-card>p:not(.payment-upi-id){font-size:11px;line-height:1.6;color:#61574e;margin:0}
+.payment-qr-card>small{max-width:330px;font-size:10px;line-height:1.6;color:#75695e}
