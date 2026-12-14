@@ -8,6 +8,7 @@ const cocktails = [
     price: "₹2,099",
     description: "Deep in character, made for evenings that turn into stories.",
     tone: "blood",
+    image: "/images/blood-moon.webp",
     number: "01",
   },
   {
@@ -17,6 +18,7 @@ const cocktails = [
     price: "₹1,799",
     description: "Bright in spirit, with the energy of a gathering in full swing.",
     tone: "electric",
+    image: "/images/barrel-hero.webp",
     number: "02",
   },
 ];
@@ -48,7 +50,7 @@ export default function App() {
 
       <main>
         <section className="hero" id="home">
-          <img className="hero-photo" src="/images/barrel-hero.webp" alt="Barrel Tender's Blood Moon and Electric Dusk cocktail dispensers" />
+          <img className="hero-photo" src="/images/blood-moon.webp" alt="Barrel Tender Blood Moon spicy cherry vodka punch dispenser" />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="kicker"><span /> PREMIUM COCKTAIL EXPERIENCES</p>
@@ -89,7 +91,7 @@ export default function App() {
             {cocktails.map((drink) => (
               <article className={`cocktail-card ${drink.tone}`} key={drink.name}>
                 <div className="cocktail-visual">
-                  <img className="product-photo" src="/images/barrel-hero.webp" alt={drink.name + " dispenser"} />
+                  <img className="product-photo" src={drink.image} alt={drink.name + " dispenser"} />
                   <div className="product-photo-shade" />
                   <div className="visual-number">{drink.number}</div>
                   <div className="visual-caption">{drink.subtitle}</div>
