@@ -13,3 +13,8 @@
 .social-follow-link span{color:#d2b37f;margin-left:12px}
 .social-follow-link:hover{background:#3b2a2a}
 @media(max-width:800px){.social-follow{align-items:flex-start;flex-direction:column;padding:24px}.social-follow-copy>strong{font-size:23px}.social-follow-link{align-self:stretch;text-align:center}}
+
+
+.contact-numbers{display:flex;flex-direction:column;gap:8px;padding:18px 0}
+.contact-numbers>span{font-size:7px;letter-spacing:1.7px;color:#927c5b}
+.contact-numbers>strong{font-size:12px;font-weight:500;color:#241e1d}
