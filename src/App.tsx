@@ -125,9 +125,8 @@ export default function App() {
             <div className="contact-panel">
               <a className="contact-action whatsapp-action" href="https://wa.me/919482769987?text=Hi%20Barrel%20Tender!%20I%27d%20like%20to%20enquire%20about%20your%20cocktails." target="_blank" rel="noopener noreferrer"><span>WHATSAPP / QUICK ENQUIRY</span><strong>Chat with our team</strong><b>↗</b></a>
               <a className="contact-action instagram-action" href="https://www.instagram.com/barrel_tender?hvrq=MWNmbHNlMzF6ZzNpdA==" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM / FOLLOW US</span><strong>@barrel_tender</strong><b>↗</b></a>
-              <a href="mailto:info.barreltender@gmail.com"><span>EMAIL</span><strong>info.barreltender@gmail.com</strong><b>↗</b></a>
-              <a href="tel:+919482769987"><span>RAGHAV INNANI</span><strong>+91 94827 69987</strong><b>↗</b></a>
-              <a href="tel:+918431572165"><span>LOKESH BARADIA</span><strong>+91 84315 72165</strong><b>↗</b></a>
+              <a href="mailto:Info@barreltender.com"><span>EMAIL</span><strong>Info@barreltender.com</strong><b>↗</b></a>
+              <div className="contact-numbers"><span>CONTACT NUMBERS</span><strong>9482769987 / 8431572165</strong></div>
             </div>
           </div>
           <div className="social-follow">
