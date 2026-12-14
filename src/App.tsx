@@ -6,7 +6,10 @@ const cocktails = [
     subtitle: "The after-dark pour",
     spirit: "Vodka-based signature cocktail",
     price: "₹2,099",
-    description: "Deep in character, made for evenings that turn into stories.",
+    description: "A rich, fruity pour with a deep cherry character and a warm, spiced finish.",
+    flavour: "Rich • Fruity • Warm spice",
+    pairing: "Pairs with vodka",
+    serve: "Serve chilled over ice. Garnish with an orange slice or a cherry.",
     tone: "blood",
     image: "/images/blood-moon.webp",
     number: "01",
@@ -16,7 +19,10 @@ const cocktails = [
     subtitle: "The sunset spark",
     spirit: "Gin-based signature cocktail",
     price: "₹1,799",
-    description: "Bright in spirit, with the energy of a gathering in full swing.",
+    description: "A bright, citrus-forward pour made for a crisp, refreshing finish.",
+    flavour: "Citrus-forward • Bright • Refreshing",
+    pairing: "Pairs with gin",
+    serve: "Serve chilled over ice. Finish with a fresh lemon or lime garnish.",
     tone: "electric",
     image: "/images/electric-dusk.webp",
     number: "02",
@@ -100,11 +106,17 @@ export default function App() {
                   <p className="spirit">{drink.spirit}</p>
                   <h3>{drink.name}</h3>
                   <p className="drink-description">{drink.description}</p>
+                  <div className="drink-meta">
+                    <p><span>FLAVOUR</span>{drink.flavour}</p>
+                    <p><span>PAIRING</span>{drink.pairing}</p>
+                    <p><span>SERVE</span>{drink.serve}</p>
+                  </div>
                   <div className="card-bottom"><strong>{drink.price}</strong><a href="#contact" aria-label={`Enquire about ${drink.name}`}>ENQUIRE <span>↗</span></a></div>
                 </div>
               </article>
             ))}
           </div>
+          <p className="collection-note">Both signature mixes are non-alcoholic. Alcohol is not included. Enjoy as a zero-proof serve or add your preferred spirit separately.</p>
           <p className="collection-note">For availability and ordering, contact the Barrel Tender team.</p>
         </section>
 
