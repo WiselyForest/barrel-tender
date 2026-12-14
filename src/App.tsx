@@ -37,29 +37,39 @@ export default function App() {
           {menuOpen ? "CLOSE" : "MENU"} <span>{menuOpen ? "×" : "+"}</span>
         </button>
         <nav className={menuOpen ? "navigation navigation-open" : "navigation"}>
-          <a href="#story" onClick={closeMenu}>Our Story</a>
-          <a href="#cocktails" onClick={closeMenu}>Cocktails</a>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#cocktails" onClick={closeMenu}>Our Cocktails</a>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
+          <a href="#story" onClick={closeMenu}>About Us</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
-          <a className="nav-button" href="#cocktails" onClick={closeMenu}>Explore the pours <span>↗</span></a>
+          <a className="nav-button" href="#contact" onClick={closeMenu}>Enquire Now <span>↗</span></a>
         </nav>
       </header>
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-grain" />
+          <img className="hero-photo" src="/images/barrel-hero.webp" alt="Barrel Tender's Blood Moon and Electric Dusk cocktail dispensers" />
+          <div className="hero-overlay" />
           <div className="hero-content">
-            <p className="kicker"><span /> THE ART OF A GOOD GATHERING</p>
-            <h1>Make room<br />for <em>memories.</em></h1>
-            <p className="hero-copy">Thoughtfully crafted cocktails for the moments<br className="desktop-break" /> that deserve to be remembered.</p>
-            <a className="gold-button" href="#cocktails">Discover our cocktails <span>↗</span></a>
+            <p className="kicker"><span /> PREMIUM COCKTAIL EXPERIENCES</p>
+            <h1>Crafted Cocktails<br />for Unforgettable<br /><em>Gatherings.</em></h1>
+            <p className="hero-copy">Signature, barrel-served cocktails that bring<br className="desktop-break" /> energy, flavour and a premium bar experience<br className="desktop-break" /> to your celebrations.</p>
+            <div className="hero-actions">
+              <a className="gold-button" href="#cocktails">Explore Cocktails <span>→</span></a>
+              <a className="hero-secondary" href="#contact">Plan Your Event</a>
+            </div>
           </div>
-          <div className="hero-caption"><span>BARREL TENDER · EST. FOR THE MOMENT</span><span>01 — THE SIGNATURE COLLECTION</span></div>
-          <div className="hero-stamp">BT<br/><small>CRAFTED</small></div>
+        </section>
+
+        <section className="benefits" aria-label="Barrel Tender highlights">
+          <div><span className="benefit-icon">♧</span><strong>Signature Recipes</strong></div>
+          <div><span className="benefit-icon">▤</span><strong>Premium Presentation</strong></div>
+          <div><span className="benefit-icon">☷</span><strong>Customisable Experiences</strong></div>
+          <div><span className="benefit-icon">♧</span><strong>Event-Ready Delivery</strong></div>
         </section>
 
         <section className="story section" id="story">
-          <div className="section-label">01 / OUR POINT OF VIEW</div>
+          <div className="section-label">01 / THE BARREL TENDER STORY</div>
           <div className="story-layout">
             <h2>Good evenings<br />deserve <em>great pours.</em></h2>
             <div className="story-copy">
@@ -79,9 +89,9 @@ export default function App() {
             {cocktails.map((drink) => (
               <article className={`cocktail-card ${drink.tone}`} key={drink.name}>
                 <div className="cocktail-visual">
+                  <img className="product-photo" src="/images/barrel-hero.webp" alt={drink.name + " dispenser"} />
+                  <div className="product-photo-shade" />
                   <div className="visual-number">{drink.number}</div>
-                  <div className="halo halo-one" /><div className="halo halo-two" />
-                  <div className="drink-glass"><div className="drink-liquid" /><div className="drink-highlight" /></div>
                   <div className="visual-caption">{drink.subtitle}</div>
                 </div>
                 <div className="cocktail-details">
