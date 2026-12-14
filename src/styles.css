@@ -24,3 +24,50 @@
 .drink-meta p{display:grid;grid-template-columns:76px 1fr;gap:10px;margin:0;font-size:10px;line-height:1.55;color:#62584f}
 .drink-meta p span{font-size:7px;letter-spacing:1.35px;color:#947b59;font-weight:600}
 .cocktail-details{padding-bottom:24px}
+
+
+/* Add to cart and manual QR checkout */
+.add-cart-button{border:0;background:#241e1d;color:#f5eadb;padding:12px 16px;font:8px "DM Sans",sans-serif;letter-spacing:1.2px;cursor:pointer}
+.add-cart-button span{font-size:14px;padding-left:10px;color:#d6b57d}
+.header-cart{border:1px solid #b99a6c;background:transparent;padding:11px 16px;color:#372b23;font-size:10px;cursor:pointer}
+.floating-cart{position:fixed;right:22px;bottom:22px;z-index:8;border:1px solid #c3a16c;background:#241e1d;color:#f5eadb;padding:13px 17px;font-size:9px;letter-spacing:1.3px;box-shadow:0 5px 20px #0002;cursor:pointer}
+.floating-cart b{display:inline-grid;place-items:center;margin-left:9px;border-radius:50%;background:#c3a16c;color:#241e1d;width:20px;height:20px}
+.cart-backdrop{position:fixed;inset:0;background:#17110f99;z-index:20;display:flex;justify-content:flex-end}
+.cart-drawer{width:min(510px,100%);height:100%;overflow:auto;background:#f4efe7;padding:30px clamp(20px,4vw,38px);box-shadow:-12px 0 40px #0002}
+.cart-heading{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:25px;border-bottom:1px solid #d9cfc1}
+.cart-heading span,.checkout-summary>span{font-size:8px;letter-spacing:1.7px;color:#947b59}
+.cart-heading h2{font:40px "Playfair Display",serif;font-weight:400;margin:8px 0 0}
+.cart-heading>button{border:0;background:none;font-size:30px;color:#493c33;cursor:pointer}
+.cart-empty{text-align:center;padding:75px 12px;color:#786d62;font:20px "Playfair Display",serif}
+.cart-empty button,.continue-button{background:transparent;border:0;color:#7b5d37;font-size:9px;letter-spacing:1.2px;margin-top:20px;cursor:pointer}
+.cart-item{display:grid;grid-template-columns:74px 1fr auto;gap:15px;align-items:center;padding:20px 0;border-bottom:1px solid #dfd5c8}
+.cart-item img{width:74px;height:85px;object-fit:cover}
+.cart-item-info{display:flex;flex-direction:column;gap:7px}
+.cart-item-info strong,.cart-item>strong{font:17px "Playfair Display",serif}
+.cart-item-info>span{font-size:10px;color:#796d62}
+.qty-control{display:flex;align-items:center;gap:13px}
+.qty-control button{width:25px;height:25px;border:1px solid #cbbb9f;background:transparent;cursor:pointer}
+.qty-control b{font-size:11px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d6c8b5;padding:20px 0;margin-top:20px}
+.cart-total span{font-size:8px;letter-spacing:1.5px;color:#8b7558}
+.cart-total strong{font:27px "Playfair Display",serif}
+.cart-note{font-size:10px;line-height:1.6;color:#887c70}
+.checkout-button{width:100%;border:0;background:#241e1d;color:#f4eadb;padding:17px 20px;margin-top:16px;font-size:9px;letter-spacing:1.4px;cursor:pointer}
+.checkout-button span{float:right;color:#d6b57d;font-size:15px}
+.continue-button{display:block;width:100%;padding:13px}
+.checkout-summary{padding:22px 0;border-bottom:1px solid #d8cbbb}
+.checkout-summary p{display:flex;justify-content:space-between;font-size:11px;color:#6d6258}
+.checkout-summary p strong{font-weight:600;color:#352a23}
+.checkout-form{display:grid;gap:17px;padding-top:24px}
+.checkout-form label{display:grid;gap:7px;font-size:8px;letter-spacing:1.3px;color:#8b7558}
+.checkout-form input,.checkout-form textarea{width:100%;padding:12px;border:1px solid #d2c5b4;background:#fbf8f2;color:#241e1d;font:12px "DM Sans",sans-serif;letter-spacing:0;resize:vertical}
+.qr-placeholder{border:1px dashed #bba783;background:#eee6d9;padding:24px 18px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px}
+.qr-icon{font-size:48px;color:#9b8059}
+.qr-placeholder strong{font:20px "Playfair Display",serif}
+.qr-placeholder p,.qr-placeholder small{margin:0;font-size:10px;color:#786d62;line-height:1.5}
+.qr-placeholder small{color:#9b604d}
+.order-saved{background:#e8e2d5;padding:18px;margin-top:14px;color:#3a3028}
+.order-saved>strong{font:18px "Playfair Display",serif}
+.order-saved p{font-size:10px;line-height:1.6}
+.order-saved a{display:inline-block;margin-top:8px;color:#705332;font-size:9px;letter-spacing:1px;text-decoration:underline}
+@media(max-width:800px){.header-cart{align-self:stretch}.cart-drawer{padding:25px 20px}.floating-cart{right:14px;bottom:14px}}

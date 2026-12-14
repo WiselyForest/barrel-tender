@@ -1,0 +1,62 @@
+import { useEffect, useMemo, useState } from "react";
+
+type Item = { name: string; price: number; image: string; qty: number };
+const initial: Item[] = [];
+const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+export default function CartCheckout() {
+  const [cart, setCart] = useState<Item[]>(initial);
+  const [open, setOpen] = useState(false);
+  const [checkout, setCheckout] = useState(false);
+  const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const total = useMemo(() => cart.reduce((s, x) => s + x.price * x.qty, 0), [cart]);
+
+  useEffect(() => {
+    const add = (event: Event) => {
+      const detail = (event as CustomEvent<Omit<Item, "qty">>).detail;
+      setCart(old => {
+        const found = old.find(x => x.name === detail.name);
+        return found ? old.map(x => x.name === detail.name ? { ...x, qty: x.qty + 1 } : x) : [...old, { ...detail, qty: 1 }];
+      });
+      setOpen(true); setCheckout(false); setSubmitted(false);
+    };
+    const show = () => setOpen(true);
+    window.addEventListener("barrel:add-to-cart", add);
+    window.addEventListener("barrel:open-cart", show);
+    return () => { window.removeEventListener("barrel:add-to-cart", add); window.removeEventListener("barrel:open-cart", show); };
+  }, []);
+
+  const changeQty = (name: string, delta: number) => setCart(old => old.map(x => x.name === name ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
+  const whatsappText = encodeURIComponent(
+    `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nTotal: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
+  );
+
+  return <>
+    <button className="floating-cart" onClick={() => setOpen(true)} aria-label="Open shopping cart">CART <b>{cart.reduce((n,x)=>n+x.qty,0)}</b></button>
+    {open && <div className="cart-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setOpen(false); }}>
+      <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout ? "Checkout" : "Shopping cart"}>
+        <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{checkout ? "Checkout" : "Your cart"}</h2></div><button onClick={() => setOpen(false)} aria-label="Close cart">×</button></div>
+        {!checkout ? <>
+          {cart.length === 0 ? <div className="cart-empty"><p>Your cart is waiting for its first pour.</p><button onClick={() => { setOpen(false); document.getElementById("cocktails")?.scrollIntoView({behavior:"smooth"}); }}>EXPLORE THE COLLECTION ↗</button></div> :
+            <>{cart.map(item => <div className="cart-item" key={item.name}><img src={item.image} alt="" /><div className="cart-item-info"><strong>{item.name}</strong><span>{inr(item.price)} each</span><div className="qty-control"><button onClick={() => changeQty(item.name,-1)} aria-label={"Remove one "+item.name}>−</button><b>{item.qty}</b><button onClick={() => changeQty(item.name,1)} aria-label={"Add one "+item.name}>＋</button></div></div><strong>{inr(item.price*item.qty)}</strong></div>)}
+            <div className="cart-total"><span>ORDER TOTAL</span><strong>{inr(total)}</strong></div>
+            <p className="cart-note">Delivery charges, if applicable, will be confirmed by our team before order acceptance.</p>
+            <button className="checkout-button" onClick={() => setCheckout(true)}>PROCEED TO PAYMENT <span>↗</span></button>
+            <button className="continue-button" onClick={() => setOpen(false)}>CONTINUE SHOPPING</button></>}
+        </> : <>
+          <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(item=><p key={item.name}>{item.name} × {item.qty}<strong>{inr(item.qty*item.price)}</strong></p>)}<div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
+          <form className="checkout-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
+            <label>YOUR NAME<input required value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} placeholder="Full name"/></label>
+            <label>MOBILE NUMBER<input required type="tel" inputMode="numeric" pattern="[0-9+() -]{10,15}" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="10-digit mobile number"/></label>
+            <label>DELIVERY ADDRESS<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House / street / area / city / PIN code" rows={3}/></label>
+            <div className="qr-placeholder"><div className="qr-icon">▦</div><strong>Barrel Tender payment QR</strong><p>Our verified payment QR will appear here once uploaded.</p><small>Do not pay using an unverified QR code.</small></div>
+            <button className="checkout-button" type="submit">SAVE ORDER DETAILS <span>↗</span></button>
+            {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Use WhatsApp to send the order to our team and receive the verified payment QR.</p><a href={`https://wa.me/919482769987?text=${whatsappText}`} target="_blank" rel="noreferrer">SEND ORDER ON WHATSAPP ↗</a></div>}
+          </form>
+          <button className="continue-button" onClick={() => setCheckout(false)}>← BACK TO CART</button>
+        </>}
+      </aside>
+    </div>}
+  </>;
+}

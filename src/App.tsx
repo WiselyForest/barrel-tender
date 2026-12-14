@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CartCheckout from "./CartCheckout";
 
 const cocktails = [
   {
@@ -47,6 +48,7 @@ export default function App() {
         <nav className={menuOpen ? "navigation navigation-open" : "navigation"}>
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#cocktails" onClick={closeMenu}>Our Cocktails</a>
+          <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}>Cart <span>🛒</span></button>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
           <a href="#story" onClick={closeMenu}>About Us</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
@@ -111,7 +113,7 @@ export default function App() {
                     <p><span>PAIRING</span>{drink.pairing}</p>
                     <p><span>SERVE</span>{drink.serve}</p>
                   </div>
-                  <div className="card-bottom"><strong>{drink.price}</strong><a href="#contact" aria-label={`Enquire about ${drink.name}`}>ENQUIRE <span>↗</span></a></div>
+                  <div className="card-bottom"><strong>{drink.price}</strong><button className="add-cart-button" onClick={() => window.dispatchEvent(new CustomEvent("barrel:add-to-cart", { detail: { name: drink.name, price: drink.name === "Blood Moon" ? 2099 : 1799, image: drink.image } }))}>ADD TO CART <span>＋</span></button></div>
                 </div>
               </article>
             ))}
@@ -147,6 +149,11 @@ export default function App() {
           </div>
         </section>
       </main>
+
+
+
+      {/* Shopping cart and QR checkout */}
+      <CartCheckout />
 
       <footer className="footer">
         <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
