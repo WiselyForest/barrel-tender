@@ -51,6 +51,7 @@ export default function App() {
           <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}>Cart <span>🛒</span></button>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
           <a href="#story" onClick={closeMenu}>About Us</a>
+          <a href="#faqs" onClick={closeMenu}>FAQs</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
           <a className="nav-button" href="#contact" onClick={closeMenu}>Enquire Now <span>↗</span></a>
         </nav>
@@ -58,17 +59,21 @@ export default function App() {
 
       <main>
         <section className="hero" id="home">
-          <img className="hero-photo" src="/images/barrel-tender-hero.webp" alt="Blood Moon and Electric Dusk cocktails styled together for Barrel Tender" />
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/barrel-tender-hero.webp" aria-label="Atmospheric cocktail-making and gathering film">
+            <source src="/videos/barrel-tender-hero.mp4" type="video/mp4" />
+          </video>
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="kicker"><span /> PREMIUM COCKTAIL EXPERIENCES</p>
             <h1>Crafted Cocktails<br />for Unforgettable<br /><em>Gatherings.</em></h1>
-            <p className="hero-copy">Signature, barrel-served cocktails that bring<br className="desktop-break" /> energy, flavour and a premium bar experience<br className="desktop-break" /> to your celebrations.</p>
+            <p className="hero-copy">Some evenings stay with us long after the glasses are empty. The conversations that run late, the people who make a room feel warmer, the small moments that become stories. Barrel Tender brings a considered cocktail experience to those moments, so you can be present for every one of them.</p>
             <div className="hero-actions">
               <a className="gold-button" href="#cocktails">Explore Cocktails <span>→</span></a>
               <a className="hero-secondary" href="#contact">Plan Your Event</a>
             </div>
+            <span className="hero-caption">POUR SLOWLY. STAY A LITTLE LONGER.</span>
           </div>
+          <div className="hero-scroll-cue"><span /> SCROLL TO DISCOVER</div>
         </section>
 
         <section className="benefits" aria-label="Barrel Tender highlights">
@@ -81,13 +86,16 @@ export default function App() {
         <section className="story section" id="story">
           <div className="section-label">01 / THE BARREL TENDER STORY</div>
           <div className="story-layout">
-            <h2>Good evenings<br />deserve <em>great pours.</em></h2>
+            <h2>Not just a drink.<br /><em>A reason to gather.</em></h2>
             <div className="story-copy">
-              <p>We believe the best gatherings are never just about what is in the glass. They are about the people around it, the conversations that linger and the memories that follow.</p>
-              <p>Barrel Tender brings a considered cocktail experience to your table, so you can spend less time hosting and more time being there.</p>
+              <p>Every memorable evening has its own little rhythm. Someone arrives a little late. Someone puts on the song everyone knows. A conversation starts at one end of the room and somehow travels around it. The best moments are rarely planned, but they deserve a thoughtful beginning.</p>
+              <p>That is where Barrel Tender comes in. We set out to make the cocktail part of hosting feel as considered as the rest of the occasion: distinctive signature mixes, presented in a barrel-inspired dispenser that invites people to gather, pour a glass and make themselves at home.</p>
+              <p>We believe a host should get to enjoy the evening they brought everyone together for. Less time mixing and measuring. More time catching up, sharing a laugh and being part of the memories taking shape around them.</p>
+              <p>From the first pour to the last story of the night, Barrel Tender is made for the moments that bring people closer. Because a good gathering is never only about what is served. It is about how it makes people feel.</p>
               <a className="underlink" href="#experience">Discover the experience <span>↗</span></a>
             </div>
           </div>
+          <div className="story-signoff">BARREL TENDER <span>·</span> CRAFTED FOR THE MOMENTS THAT MATTER</div>
         </section>
 
         <section className="collection section" id="cocktails">
@@ -122,6 +130,26 @@ export default function App() {
           <p className="collection-note">For availability and ordering, contact the Barrel Tender team.</p>
         </section>
 
+        <section className="faq section" id="faqs">
+          <div className="section-label">04 / A FEW THINGS TO KNOW</div>
+          <div className="faq-heading">
+            <div><h2>Good to <em>know.</em></h2><p>A few answers before your first pour.</p></div>
+            <span className="faq-side-note">THE DETAILS, MADE SIMPLE</span>
+          </div>
+          <div className="faq-list">
+            <details className="faq-item"><summary>What is Barrel Tender?</summary><p>Barrel Tender is a cocktail experience built around signature ready-to-serve mixers in a distinctive barrel-inspired dispenser. It brings a considered, conversation-starting centrepiece to gatherings and celebrations.</p></details>
+            <details className="faq-item"><summary>What are the signature cocktails?</summary><p>Our current signature collection features Blood Moon, a rich, fruity mix with a deep cherry character and warm-spiced finish, and Electric Dusk, a bright, citrus-forward mix with a crisp, refreshing finish.</p></details>
+            <details className="faq-item"><summary>Do the products contain alcohol?</summary><p>No. Blood Moon and Electric Dusk are non-alcoholic mixers. Alcohol is not included. You can enjoy them as zero-proof serves or add your preferred spirit separately, according to your preference and applicable local laws.</p></details>
+            <details className="faq-item"><summary>What should I add to make a cocktail?</summary><p>Blood Moon is designed to pair with vodka, while Electric Dusk pairs with gin. Add the spirit separately to suit your taste, or serve the mixer over ice as a zero-proof drink.</p></details>
+            <details className="faq-item"><summary>How should I serve them?</summary><p>Serve chilled over ice. Blood Moon can be finished with an orange slice or cherry; Electric Dusk works well with a fresh lemon or lime garnish.</p></details>
+            <details className="faq-item"><summary>How much do the signature mixes cost?</summary><p>Blood Moon is ₹2,099 and Electric Dusk is ₹1,799. Delivery charges, where applicable, are confirmed by our team before an order is accepted.</p></details>
+            <details className="faq-item"><summary>How do I place an order?</summary><p>Add your chosen product to the cart and follow the checkout steps. You can also contact our team on WhatsApp for orders, availability and event enquiries. An order is confirmed by the team after details and payment are checked.</p></details>
+            <details className="faq-item"><summary>Can Barrel Tender be part of a private event?</summary><p>Yes. Get in touch with our team to discuss your gathering, quantities, availability and the kind of experience you have in mind. We will help you understand the options.</p></details>
+            <details className="faq-item"><summary>How do I store the mixer?</summary><p>Please follow the storage and use instructions printed on the product packaging. For any product-specific question, contact our team before serving.</p></details>
+          </div>
+          <div className="faq-contact">Still have a question? <a href="#contact">Talk to our team ↗</a></div>
+        </section>
+
         <section className="experience section" id="experience">
           <div className="experience-inner">
             <div className="section-label light-label">03 / THE BARREL TENDER EXPERIENCE</div>
@@ -133,7 +161,7 @@ export default function App() {
         </section>
 
         <section className="contact section" id="contact">
-          <div className="section-label">04 / START A CONVERSATION</div>
+          <div className="section-label">05 / START A CONVERSATION</div>
           <div className="contact-layout">
             <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For orders, event enquiries, collaborations and all things cocktail, get in touch with our team. Message us directly on WhatsApp or follow along on Instagram.</p></div>
             <div className="contact-panel">
