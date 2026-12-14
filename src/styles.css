@@ -18,3 +18,9 @@
 .contact-numbers{display:flex;flex-direction:column;gap:8px;padding:18px 0}
 .contact-numbers>span{font-size:7px;letter-spacing:1.7px;color:#927c5b}
 .contact-numbers>strong{font-size:12px;font-weight:500;color:#241e1d}
+
+/* Minimal product flavour, pairing and serve details */
+.drink-meta{display:grid;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid #e2d9cd}
+.drink-meta p{display:grid;grid-template-columns:76px 1fr;gap:10px;margin:0;font-size:10px;line-height:1.55;color:#62584f}
+.drink-meta p span{font-size:7px;letter-spacing:1.35px;color:#947b59;font-weight:600}
+.cocktail-details{padding-bottom:24px}
