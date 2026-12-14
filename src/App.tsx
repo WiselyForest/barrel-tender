@@ -47,6 +47,8 @@ export default function App() {
 
       <main>
         <section className="hero" id="home">
+          <img className="hero-image" src="/images/barrel-hero.webp" alt="Barrel Tender's signature cocktail barrel and serves" />
+          <div className="hero-overlay" />
           <div className="hero-grain" />
           <div className="hero-content">
             <p className="kicker"><span /> THE ART OF A GOOD GATHERING</p>
