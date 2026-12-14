@@ -18,7 +18,7 @@ const cocktails = [
     price: "₹1,799",
     description: "Bright in spirit, with the energy of a gathering in full swing.",
     tone: "electric",
-    image: "/images/barrel-hero.webp",
+    image: "/images/electric-dusk.webp",
     number: "02",
   },
 ];
