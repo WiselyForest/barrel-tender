@@ -1,18 +1,32 @@
 import { useEffect, useMemo, useState } from "react";
+import { cocktails, type Cocktail } from "./cocktails";
 
-type Item = { name: string; price: number; image: string; qty: number };
-const initial: Item[] = [];
+type Item = Pick<Cocktail, "name" | "price" | "image"> & { qty: number };
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+const cocktailsByName = new Map<string, Cocktail>(cocktails.map(cocktail => [cocktail.name, cocktail]));
+
+function loadCart(): Item[] {
+  try {
+    const saved = window.localStorage.getItem("barrel-tender-cart");
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.flatMap((entry: unknown) => {
+      if (typeof entry !== "object" || entry === null) return [];
+      const name = Reflect.get(entry, "name");
+      const qty = Reflect.get(entry, "qty");
+      if (typeof name !== "string" || typeof qty !== "number" || !Number.isInteger(qty) || qty < 1) return [];
+      const cocktail = cocktailsByName.get(name);
+      return cocktail ? [{ name: cocktail.name, price: cocktail.price, image: cocktail.image, qty }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
 
 export default function CartCheckout() {
-  const [cart, setCart] = useState<Item[]>(() => {
-    try {
-      const saved = window.localStorage.getItem("barrel-tender-cart");
-      return saved ? JSON.parse(saved) as Item[] : initial;
-    } catch {
-      return initial;
-    }
-  });
+  const [cart, setCart] = useState<Item[]>(loadCart);
   const [open, setOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
@@ -21,10 +35,13 @@ export default function CartCheckout() {
 
   useEffect(() => {
     const add = (event: Event) => {
-      const detail = (event as CustomEvent<Omit<Item, "qty">>).detail;
+      const detail = (event as CustomEvent<{ name: string }>).detail;
+      const cocktail = cocktailsByName.get(detail.name);
+      if (!cocktail) return;
+      const item = { name: cocktail.name, price: cocktail.price, image: cocktail.image };
       setCart(old => {
-        const found = old.find(x => x.name === detail.name);
-        return found ? old.map(x => x.name === detail.name ? { ...x, qty: x.qty + 1 } : x) : [...old, { ...detail, qty: 1 }];
+        const found = old.find(x => x.name === item.name);
+        return found ? old.map(x => x.name === item.name ? { ...x, qty: x.qty + 1 } : x) : [...old, { ...item, qty: 1 }];
       });
       setOpen(true); setCheckout(false); setSubmitted(false);
     };
@@ -53,7 +70,7 @@ export default function CartCheckout() {
   }, [open]);
 
   const changeQty = (name: string, delta: number) => setCart(old => old.map(x => x.name === name ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
-  const orderEmailBody = encodeURIComponent(
+  const whatsappText = encodeURIComponent(
     `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nTotal: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
   );
 
@@ -77,7 +94,7 @@ export default function CartCheckout() {
             <label>DELIVERY ADDRESS<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House / street / area / city / PIN code" rows={3}/></label>
             <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code" /><p>Scan this QR code using your preferred UPI app and pay <strong>{inr(total)}</strong>.</p><small>Once payment is complete, send your order details and payment confirmation to our team.</small></div>
             <button className="checkout-button" type="submit">SAVE ORDER DETAILS <span>↗</span></button>
-            {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Your order details are ready. Email them to our team after completing payment.</p><a href={`mailto:info.barreltender@gmail.com?subject=${encodeURIComponent("Barrel Tender order")}&body=${orderEmailBody}`}>EMAIL ORDER DETAILS ↗</a></div>}
+            {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Your order details are ready. Send them to our team on WhatsApp after completing payment.</p><a href={`https://wa.me/919482769987?text=${whatsappText}`} target="_blank" rel="noreferrer">SEND ORDER ON WHATSAPP ↗</a></div>}
           </form>
           <button className="continue-button" onClick={() => setCheckout(false)}>← BACK TO CART</button>
         </>}

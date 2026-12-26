@@ -1,34 +1,6 @@
 import { useEffect, useState } from "react";
 import CartCheckout from "./CartCheckout";
-
-const cocktails = [
-  {
-    name: "Blood Moon",
-    subtitle: "The after-dark pour",
-    spirit: "Vodka-based signature cocktail",
-    price: "₹2,099",
-    description: "A rich, fruity pour with a deep cherry character and a warm, spiced finish.",
-    flavour: "Rich • Fruity • Warm spice",
-    pairing: "Pairs with vodka",
-    serve: "Serve chilled over ice. Garnish with an orange slice or a cherry.",
-    tone: "blood",
-    image: "/images/blood-moon.webp",
-    number: "01",
-  },
-  {
-    name: "Electric Dusk",
-    subtitle: "The sunset spark",
-    spirit: "Gin-based signature cocktail",
-    price: "₹1,799",
-    description: "A bright, citrus-forward pour made for a crisp, refreshing finish.",
-    flavour: "Citrus-forward • Bright • Refreshing",
-    pairing: "Pairs with gin",
-    serve: "Serve chilled over ice. Finish with a fresh lemon or lime garnish.",
-    tone: "electric",
-    image: "/images/electric-dusk.webp",
-    number: "02",
-  },
-];
+import { cocktails } from "./cocktails";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -115,33 +87,34 @@ export default function App() {
 
         <section className="collection section" id="cocktails">
           <div className="collection-head">
-            <div><div className="section-label">03 / THE SIGNATURE COLLECTION</div><h2>Two moods.<br/><em>One good night.</em></h2></div>
-            <p>Meet the signature pours<br/>from Barrel Tender.</p>
+            <div><div className="section-label">03 / THE SIGNATURE COLLECTION</div><h2>Six signatures.<br/><em>Find your pour.</em></h2></div>
+            <p>Meet the six signature cocktails<br/>from Barrel Tender.</p>
           </div>
           <div className="cocktail-grid">
             {cocktails.map((drink) => (
               <article className={`cocktail-card ${drink.tone}`} key={drink.name}>
                 <div className="cocktail-visual">
-                  <img className="product-photo" src={drink.image} alt={drink.name + " dispenser"} />
+                  <img className="product-photo" src={drink.image} alt={`Original flavor artwork for ${drink.name}: ${drink.flavours}`} loading="lazy" decoding="async" />
                   <div className="product-photo-shade" />
                   <div className="visual-number">{drink.number}</div>
-                  <div className="visual-caption">{drink.subtitle}</div>
+                  <div className="visual-caption">{drink.spirit} pairing</div>
                 </div>
                 <div className="cocktail-details">
-                  <p className="spirit">{drink.spirit}</p>
+                  <p className="spirit">Pairs with {drink.spirit}</p>
                   <h3>{drink.name}</h3>
                   <p className="drink-description">{drink.description}</p>
                   <div className="drink-meta">
-                    <p><span>FLAVOUR</span>{drink.flavour}</p>
-                    <p><span>PAIRING</span>{drink.pairing}</p>
-                    <p><span>SERVE</span>{drink.serve}</p>
+                    <details className="drink-flavours">
+                      <summary>FLAVOUR NOTES <span>＋</span></summary>
+                      <p>{drink.flavours}</p>
+                    </details>
                   </div>
-                  <div className="card-bottom"><strong>{drink.price}</strong><button className="add-cart-button" onClick={() => window.dispatchEvent(new CustomEvent("barrel:add-to-cart", { detail: { name: drink.name, price: drink.name === "Blood Moon" ? 2099 : 1799, image: drink.image } }))}>ADD TO CART <span>＋</span></button></div>
+                  <div className="card-bottom"><strong>₹{drink.price.toLocaleString("en-IN")}</strong><button className="add-cart-button" onClick={() => window.dispatchEvent(new CustomEvent("barrel:add-to-cart", { detail: { name: drink.name } }))}>ADD TO CART <span>＋</span></button></div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="collection-note">Both signature mixes are non-alcoholic. Alcohol is not included. Enjoy as a zero-proof serve or add your preferred spirit separately.</p>
+          <p className="collection-note">Alcohol is not included. Add your preferred spirit separately.</p>
           <p className="collection-note">For availability and ordering, contact the Barrel Tender team.</p>
         </section>
 
@@ -158,10 +131,11 @@ export default function App() {
         <section className="contact section" id="contact">
           <div className="section-label">05 / START A CONVERSATION</div>
           <div className="contact-layout">
-            <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For orders, event enquiries, collaborations and all things cocktail, email our team or follow along on Instagram.</p></div>
+            <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For orders, event enquiries, collaborations and all things cocktail, message us on WhatsApp, email our team or follow along on Instagram.</p></div>
             <div className="contact-panel">
-              <a className="contact-action email-action" href="mailto:info.barreltender@gmail.com"><span>EMAIL / QUICK ENQUIRY</span><strong>Email our team</strong><b>↗</b></a>
+              <a className="contact-action whatsapp-action" href="https://wa.me/919482769987?text=Hi%20Barrel%20Tender!%20I%27d%20like%20to%20enquire%20about%20your%20cocktails." target="_blank" rel="noopener noreferrer"><span>WHATSAPP / QUICK ENQUIRY</span><strong>Chat with our team</strong><b>↗</b></a>
               <a className="contact-action instagram-action" href="https://www.instagram.com/barrel_tender?hvrq=MWNmbHNlMzF6ZzNpdA==" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM / FOLLOW US</span><strong>@barrel_tender</strong><b>↗</b></a>
+              <a href="mailto:info.barreltender@gmail.com"><span>EMAIL</span><strong>info.barreltender@gmail.com</strong><b>↗</b></a>
             </div>
           </div>
           <div className="social-follow">
