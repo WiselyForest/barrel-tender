@@ -20,7 +20,5 @@ Do not connect or switch the production domain until the Vercel deployment has b
 - Blood Moon: vodka-based signature cocktail, ₹2,099.
 - Electric Dusk: gin-based signature cocktail, ₹1,799.
 - Contact: info.barreltender@gmail.com
-- Raghav: 9482769987
-- Lokesh: 8432169865
 
 The original Airo website was not fully exportable. This is an independent rebuild based on recovered brand information and design direction, not a byte-for-byte Airo migration. The official logo asset has not yet been added to this repository. The current header uses a typographic wordmark until the logo file is placed in `public/images/`.

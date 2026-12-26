@@ -53,7 +53,7 @@ export default function CartCheckout() {
   }, [open]);
 
   const changeQty = (name: string, delta: number) => setCart(old => old.map(x => x.name === name ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
-  const whatsappText = encodeURIComponent(
+  const orderEmailBody = encodeURIComponent(
     `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nTotal: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
   );
 
@@ -77,7 +77,7 @@ export default function CartCheckout() {
             <label>DELIVERY ADDRESS<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House / street / area / city / PIN code" rows={3}/></label>
             <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code" /><p>Scan this QR code using your preferred UPI app and pay <strong>{inr(total)}</strong>.</p><small>Once payment is complete, send your order details and payment confirmation to our team.</small></div>
             <button className="checkout-button" type="submit">SAVE ORDER DETAILS <span>↗</span></button>
-            {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Your order details are ready. Send them to our team on WhatsApp after completing payment.</p><a href={`https://wa.me/919482769987?text=${whatsappText}`} target="_blank" rel="noreferrer">SEND ORDER ON WHATSAPP ↗</a></div>}
+            {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Your order details are ready. Email them to our team after completing payment.</p><a href={`mailto:info.barreltender@gmail.com?subject=${encodeURIComponent("Barrel Tender order")}&body=${orderEmailBody}`}>EMAIL ORDER DETAILS ↗</a></div>}
           </form>
           <button className="continue-button" onClick={() => setCheckout(false)}>← BACK TO CART</button>
         </>}
