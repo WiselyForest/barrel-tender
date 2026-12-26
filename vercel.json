@@ -3,10 +3,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/maintenance.html"
+      "source": "/",
+      "destination": "/maintenance.html",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!maintenance\\.html).*)",
+      "destination": "/maintenance.html",
+      "permanent": false
     }
   ]
 }
