@@ -85,9 +85,7 @@ export default function App() {
 
       <main>
         <section className="hero" id="home">
-          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/barrel-tender-hero.webp" aria-label="An atmospheric evening of cocktails and connection">
-            <source src="/videos/barrel-tender-hero.mp4" type="video/mp4" />
-          </video>
+          <img className="hero-image" src="/images/barrel-tender-hero.webp" alt="" aria-hidden="true" />
           <div className="hero-overlay" />
           <div className="hero-content">
             <p className="kicker"><span /> THE NEW YEAR COLLECTION <span className="kicker-star">✦</span> READY-TO-MIX COCKTAIL JARS</p>
