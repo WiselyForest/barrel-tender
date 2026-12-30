@@ -1,0 +1,44 @@
+export const cocktails = [
+  {
+    name: "Blush Theory",
+    spirit: "Vodka",
+    flavours: "Lychee and Rose",
+    description: "A floral and fruity blend with the delicate sweetness of lychee and a hint of rose.",
+    price: 2299,
+    tone: "blush",
+    image: "/images/blood-moon.webp",
+    number: "01",
+  },
+  {
+    name: "Pink Voltage",
+    spirit: "Vodka",
+    flavours: "Pink Guava, Strawberry, Lime and Jalapeño",
+    description: "A bold, fruity spark with pink guava, ripe strawberry, lime and a subtle spicy kick.",
+    price: 2299,
+    tone: "voltage",
+    image: "/images/electric-dusk.webp",
+    number: "02",
+  },
+  {
+    name: "Tropical Meltdown",
+    spirit: "Vodka",
+    flavours: "Mango, Passionfruit, Lychee and Ginger",
+    description: "A lush tropical mix of mango, passionfruit and lychee, lifted with a hint of ginger.",
+    price: 2299,
+    tone: "tropical",
+    image: "/images/blood-moon.webp",
+    number: "03",
+  },
+  {
+    name: "Electric Dusk",
+    spirit: "Gin",
+    flavours: "Blue Curaçao, Tonic and Rosemary",
+    description: "A strikingly vibrant blend with citrusy notes, a touch of herbs and a shimmering finish.",
+    price: 1799,
+    tone: "electric",
+    image: "/images/electric-dusk.webp",
+    number: "04",
+  },
+] as const;
+
+export type Cocktail = (typeof cocktails)[number];
