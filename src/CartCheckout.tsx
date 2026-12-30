@@ -1,11 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
+import { cocktails, type Cocktail } from "./cocktails";
 
-type Item = { name: string; price: number; image: string; qty: number };
-const initial: Item[] = [];
+type Item = Pick<Cocktail, "name" | "price" | "image"> & { qty: number };
+const cocktails: Cocktail[] = [
+  { name: "Blush Theory", spirit: "Vodka", flavours: "Lychee and rose", description: "A floral and fruity blend with delicate lychee sweetness and rose.", price: 2299, tone: "blush", image: "/images/blood-moon.webp", number: "01" },
+  { name: "Pink Voltage", spirit: "Vodka", flavours: "Pink guava, strawberry, lime and jalapeño", description: "A bold, fruity spark with a subtle spicy kick.", price: 2299, tone: "voltage", image: "/images/electric-dusk.webp", number: "02" },
+  { name: "Tropical Meltdown", spirit: "Vodka", flavours: "Mango, passionfruit, lychee and ginger", description: "A lush tropical blend with a hint of ginger.", price: 2299, tone: "tropical", image: "/images/blood-moon.webp", number: "03" },
+  { name: "Electric Dusk", spirit: "Gin", flavours: "Blue Curaçao, tonic and rosemary", description: "A vibrant citrusy blend with a touch of herbs.", price: 1799, tone: "electric", image: "/images/electric-dusk.webp", number: "04" },
+];
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+const cocktailsByName = new Map<string, Cocktail>(cocktails.map(cocktail => [cocktail.name, cocktail]));
+
+function loadCart(): Item[] {
+  try {
+    const saved = window.localStorage.getItem("barrel-tender-cart");
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.flatMap((entry: unknown) => {
+      if (typeof entry !== "object" || entry === null) return [];
+      const name = Reflect.get(entry, "name");
+      const qty = Reflect.get(entry, "qty");
+      if (typeof name !== "string" || typeof qty !== "number" || !Number.isInteger(qty) || qty < 1) return [];
+      const cocktail = cocktailsByName.get(name);
+      return cocktail ? [{ name: cocktail.name, price: cocktail.price, image: cocktail.image, qty }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
 
 export default function CartCheckout() {
-  const [cart, setCart] = useState<Item[]>(initial);
+  const [cart, setCart] = useState<Item[]>(loadCart);
   const [open, setOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
@@ -14,10 +41,13 @@ export default function CartCheckout() {
 
   useEffect(() => {
     const add = (event: Event) => {
-      const detail = (event as CustomEvent<Omit<Item, "qty">>).detail;
+      const detail = (event as CustomEvent<{ name: string }>).detail;
+      const cocktail = cocktailsByName.get(detail.name);
+      if (!cocktail) return;
+      const item = { name: cocktail.name, price: cocktail.price, image: cocktail.image };
       setCart(old => {
-        const found = old.find(x => x.name === detail.name);
-        return found ? old.map(x => x.name === detail.name ? { ...x, qty: x.qty + 1 } : x) : [...old, { ...detail, qty: 1 }];
+        const found = old.find(x => x.name === item.name);
+        return found ? old.map(x => x.name === item.name ? { ...x, qty: x.qty + 1 } : x) : [...old, { ...item, qty: 1 }];
       });
       setOpen(true); setCheckout(false); setSubmitted(false);
     };
@@ -27,13 +57,31 @@ export default function CartCheckout() {
     return () => { window.removeEventListener("barrel:add-to-cart", add); window.removeEventListener("barrel:open-cart", show); };
   }, []);
 
+  useEffect(() => {
+    window.localStorage.setItem("barrel-tender-cart", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   const changeQty = (name: string, delta: number) => setCart(old => old.map(x => x.name === name ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
   const whatsappText = encodeURIComponent(
     `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nTotal: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
   );
 
   return <>
-    <button className="floating-cart" onClick={() => setOpen(true)} aria-label="Open shopping cart">CART <b>{cart.reduce((n,x)=>n+x.qty,0)}</b></button>
+    <button className="floating-cart" onClick={() => setOpen(true)} aria-label={`Open shopping cart, ${cart.reduce((n,x)=>n+x.qty,0)} items`}>CART <b aria-live="polite">{cart.reduce((n,x)=>n+x.qty,0)}</b></button>
     {open && <div className="cart-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setOpen(false); }}>
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout ? "Checkout" : "Shopping cart"}>
         <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{checkout ? "Checkout" : "Your cart"}</h2></div><button onClick={() => setOpen(false)} aria-label="Close cart">×</button></div>
