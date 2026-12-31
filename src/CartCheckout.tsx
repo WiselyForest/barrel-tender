@@ -37,7 +37,6 @@ export default function CartCheckout() {
   const [addingAddress, setAddingAddress] = useState(false);
   const [orderMessage, setOrderMessage] = useState("");
   const [savingOrder, setSavingOrder] = useState(false);
-  const [customerName, setCustomerName] = useState("");
   const subtotal = useMemo(() => cart.reduce((s,x)=>s+x.price*x.qty,0),[cart]);
   const itemCount = useMemo(() => cart.reduce((s,x)=>s+x.qty,0),[cart]);
   const freeQty = Math.floor(itemCount/2);
@@ -58,7 +57,7 @@ export default function CartCheckout() {
     supabase.auth.getSession().then(({data}) => {
       const current = data.session?.user ?? null;
       setUser(current);
-      if (current) { setCustomerName(current.user_metadata?.full_name || ""); void loadAddresses(current.id); }
+      if (current) { void loadAddresses(current.id); }
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const current = session?.user ?? null;
@@ -127,7 +126,7 @@ export default function CartCheckout() {
     e.preventDefault(); if(!supabase||!user)return;
     const {data,error}=await supabase.from("addresses").insert({...addressForm,user_id:user.id,line2:addressForm.line2||null}).select("*").single();
     if(error){setAuthMessage(error.message);return;}
-    const row=data as Address; setAddresses(old=>[row,...old]);setSelectedAddress(row.id);setAddingAddress(false);setAddressForm({label:"Home",recipient_name:customerName,phone:user.phone||"",line1:"",line2:"",city:"",state:"",postal_code:""});setAuthMessage("Address saved.");
+    const row=data as Address; setAddresses(old=>[row,...old]);setSelectedAddress(row.id);setAddingAddress(false);setAddressForm({label:"Home",recipient_name:addressForm.recipient_name,phone:addressForm.phone || user.phone || "",line1:"",line2:"",city:"",state:"",postal_code:""});setAuthMessage("Address saved.");
   };
   const placeOrder = async () => {
     if(!supabase||!user)return;
@@ -191,7 +190,6 @@ export default function CartCheckout() {
             <div className="checkout-form">
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
-                {!otpSent && <label>FULL NAME<input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="Your name"/></label>}
                 <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
                 {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
                 <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
