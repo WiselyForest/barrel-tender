@@ -97,8 +97,8 @@ export default function CartCheckout() {
     setAuthBusy(true); setAuthMessage("");
     try {
       const result = await supabase.auth.signInWithOtp({
-        email: authEmail,
-        options: { shouldCreateUser: true, data: { full_name: customerName } },
+        email: authEmail.trim().toLowerCase(),
+        options: { shouldCreateUser: true },
       });
       if (result.error) setAuthMessage(result.error.message);
       else { setOtpSent(true); setAuthMessage("We've sent a 6-digit sign-in code to your email. Check your inbox."); }
@@ -114,7 +114,11 @@ export default function CartCheckout() {
     try {
       const result = await supabase.auth.verifyOtp({ email: authEmail, token: otp, type: "email" });
       setAuthMessage(result.error ? result.error.message : "Email verified. You're signed in.");
-      if (!result.error) { setOtp(""); setOtpSent(false); setAccountPanel(false); }
+      if (!result.error) {
+        setOtp("");
+        setOtpSent(false);
+        if (cart.length > 0) { setAccountPanel(false); setCheckout(true); }
+      }
     } catch (error) {
       setAuthMessage(error instanceof Error ? error.message : "Unable to verify the code. Please try again.");
     } finally { setAuthBusy(false); }
@@ -146,12 +150,27 @@ export default function CartCheckout() {
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout?"Checkout":"Shopping cart"}>
         <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{accountPanel ? "Your account" : checkout?"Checkout":"Your cart"}</h2></div><button onClick={()=>setOpen(false)} aria-label="Close cart">×</button></div>
         {accountPanel ? <>
-          {user ? <><p className="cart-note">You are signed in as {user.email || user.phone}.</p><button className="checkout-button" onClick={()=>setAccountPanel(false)}>CONTINUE SHOPPING</button><button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></> : <>
-            <p className="cart-note">Sign in or create your Barrel Tender account here, before checkout.</p>
+          {user ? <>
+            <p className="cart-note">You are signed in as {user.email || user.phone}.</p>
+            <div className="checkout-form">
+              {addresses.length > 0 && <><label>SAVED DELIVERY ADDRESSES<select value={selectedAddress} onChange={e=>setSelectedAddress(e.target.value)}><option value="">Select an address</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>{addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}</>}
+              {addresses.length===0 && <p className="cart-note">Add your delivery address to complete your account setup.</p>}
+              <button className="continue-button" onClick={()=>setAddingAddress(!addingAddress)}>{addingAddress?"CANCEL":addresses.length===0?"＋ ADD DELIVERY ADDRESS":"＋ ADD ANOTHER ADDRESS"}</button>
+              {addingAddress && <form onSubmit={saveAddress}>
+                <label>RECIPIENT NAME<input required value={addressForm.recipient_name} onChange={e=>setAddressForm({...addressForm,recipient_name:e.target.value})}/></label>
+                <label>MOBILE NUMBER<input required type="tel" value={addressForm.phone} onChange={e=>setAddressForm({...addressForm,phone:e.target.value})}/></label>
+                <label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>
+                {(["line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}
+                <button className="checkout-button">SAVE ADDRESS</button>
+              </form>}
+            </div>
+            <button className="checkout-button" onClick={()=>{setAccountPanel(false);if(cart.length)setCheckout(true);}}>CONTINUE</button>
+            <button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button>
+          </> : <>
+            <p className="cart-note">Enter your email to receive a secure sign-in code. We'll ask for your delivery details after verification.</p>
             <div className="checkout-form">
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
-                {!otpSent && <label>FULL NAME<input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="Your name"/></label>}
                 <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
                 {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
                 <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
@@ -168,7 +187,7 @@ export default function CartCheckout() {
           <button className="checkout-button" onClick={()=>{if(user)setCheckout(true);else setAccountPanel(true);}}>PROCEED TO CHECKOUT ↗</button><button className="continue-button" onClick={()=>setOpen(false)}>CONTINUE SHOPPING</button></>}
         </> : <>
           {!supabaseConfigured || !supabase ? <p className="cart-note">Account services are not configured yet. Please contact our team.</p> : !user ? <>
-            <p className="cart-note">Sign in or create an account to save your order and delivery details.</p>
+            <p className="cart-note">Enter your email to receive a secure sign-in code. We'll collect your delivery details after verification.</p>
             <div className="checkout-form">
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
@@ -183,10 +202,12 @@ export default function CartCheckout() {
           </> : <>
             <p className="cart-note">Signed in as {user.email || user.phone}. <button onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></p>
             <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(x=><p key={x.name}>{x.name} × {x.qty}<strong>{inr(x.price*x.qty)}</strong></p>)}<div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><p className="cart-note">BOGO discount: −{inr(discount)}</p><div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
-            <div className="checkout-form"><label>DELIVERY ADDRESS<select value={selectedAddress} onChange={e=>setSelectedAddress(e.target.value)}><option value="">Select an address</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>
-              {addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}
-              <button className="continue-button" onClick={()=>setAddingAddress(!addingAddress)}>{addingAddress?"CANCEL":"＋ ADD NEW ADDRESS"}</button>
-              {addingAddress&&<form onSubmit={saveAddress}><label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>{(["recipient_name","phone","line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({recipient_name:"RECIPIENT NAME",phone:"MOBILE NUMBER",line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}<button className="checkout-button">SAVE ADDRESS</button></form>}
+            <div className="checkout-form">
+              {addresses.length>0 && <><label>DELIVERY ADDRESS<select value={selectedAddress} onChange={e=>setSelectedAddress(e.target.value)}><option value="">Select an address</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>
+              {addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}</>}
+              {addresses.length===0 && <p className="cart-note">Add your delivery address to continue. We'll save it securely for future orders.</p>}
+              <button className="continue-button" onClick={()=>setAddingAddress(!addingAddress)}>{addingAddress?"CANCEL":addresses.length===0?"＋ ADD DELIVERY ADDRESS":"＋ ADD NEW ADDRESS"}</button>
+              {addingAddress&&<form onSubmit={saveAddress}><label>RECIPIENT NAME<input required value={addressForm.recipient_name} onChange={e=>setAddressForm({...addressForm,recipient_name:e.target.value})}/></label><label>MOBILE NUMBER<input required type="tel" value={addressForm.phone} onChange={e=>setAddressForm({...addressForm,phone:e.target.value})}/></label><label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>{(["line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}<button className="checkout-button">SAVE ADDRESS</button></form>}
               <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code"/><p>Pay <strong>{inr(total)}</strong> via UPI. Our team will verify payment manually.</p></div>
               <button className="checkout-button" disabled={savingOrder||!cart.length||!selectedAddress} onClick={placeOrder}>{savingOrder?"SAVING ORDER...":"PLACE ORDER ↗"}</button>
               {orderMessage&&<div className="order-saved"><strong>{orderMessage}</strong></div>}
