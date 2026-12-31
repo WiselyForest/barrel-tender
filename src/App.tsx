@@ -103,6 +103,7 @@ export default function App() {
                   <p className="spirit">Pairs with {drink.spirit}</p>
                   <h3>{drink.name}</h3>
                   <p className="drink-description">{drink.description}</p>
+                  <p className="serving-note">Approx. 12–15 serves per jar · Non-alcoholic mix</p>
                   <div className="drink-meta">
                     <details className="drink-flavours">
                       <summary>FLAVOUR NOTES <span>＋</span></summary>
