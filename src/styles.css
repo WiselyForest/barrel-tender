@@ -88,3 +88,7 @@
 @media(max-width:1000px){.cocktail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cocktail-visual{height:320px}.cocktail-details{padding:25px 26px}.cocktail-details h3{font-size:30px}}
 @media(max-width:800px){.cocktail-grid{grid-template-columns:1fr}.cocktail-visual{height:320px}.cocktail-details h3{font-size:32px}}
 @media(max-width:480px){.cocktail-details{padding:24px}.cocktail-details h3{font-size:29px;min-height:0}.drink-description{min-height:0}}
+
+.account-auth-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 22px}
+.account-auth-tabs button{min-width:0;border:1px solid #cbbb9f;background:transparent;color:#241e1d;padding:12px 8px;font-size:10px;letter-spacing:1px;line-height:1.35;white-space:normal;cursor:pointer}
+.account-auth-tabs button.active{background:#241e1d;color:#f4eadb;border-color:#241e1d}
