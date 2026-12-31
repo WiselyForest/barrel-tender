@@ -40,7 +40,7 @@ export default function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-content">
-            <p className="kicker"><span /> BARREL TENDER <span className="kicker-star">✦</span> CRAFTED MEMORIES</p>
+            <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED MEMORIES</p>
             <h1>Signature cocktail<br />moments, <em>made easy.</em></h1>
             <p className="hero-copy">A considered cocktail mix for your gatherings. Our mixes are non-alcoholic; add your preferred spirit separately.</p>
             <div className="hero-actions">
@@ -61,7 +61,7 @@ export default function App() {
         </section>
 
         <section className="story section" id="story">
-          <div className="section-label">01 / THE BARREL TENDER STORY</div>
+          <div className="section-label">01 / THE BARrel TENDER STORY</div>
           <div className="story-layout">
             <h2>Good evenings<br />deserve <em>great pours.</em></h2>
             <div className="story-copy">
@@ -121,7 +121,7 @@ export default function App() {
 
         <section className="experience section" id="experience">
           <div className="experience-inner">
-            <div className="section-label light-label">04 / THE BARREL TENDER EXPERIENCE</div>
+            <div className="section-label light-label">04 / THE BARrel TENDER EXPERIENCE</div>
             <h2>Be there for<br/><em>the good part.</em></h2>
             <p>A thoughtful pour. Your favourite people. A little more time to enjoy it all. That is the Barrel Tender feeling.</p>
             <a className="outline-button" href="#contact">Bring us to your gathering <span>↗</span></a>
@@ -152,8 +152,8 @@ export default function App() {
       <CartCheckout />
 
       <footer className="footer">
-        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARREL TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
-        <span className="footer-copy">© {new Date().getFullYear()} BARREL TENDER. ALL RIGHTS RESERVED.</span>
+        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
+        <span className="footer-copy">© {new Date().getFullYear()} BARrel TENDER. ALL RIGHTS RESERVED.</span>
         <a className="back-top" href="#home">BACK TO TOP ↑</a>
       </footer>
       <div className="legal-note">Please enjoy responsibly. Product availability and applicable local regulations may vary.</div>
