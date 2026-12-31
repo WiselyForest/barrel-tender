@@ -87,8 +87,8 @@ export default function App() {
 
         <section className="collection section" id="cocktails">
           <div className="collection-head">
-            <div><div className="section-label">03 / THE SIGNATURE COLLECTION</div><h2>Six signatures.<br/><em>Find your pour.</em></h2></div>
-            <p>Meet the six signature cocktails<br/>from Barrel Tender.</p>
+            <div><div className="section-label">03 / THE SIGNATURE COLLECTION</div><h2>Four signatures.<br/><em>Find your pour.</em></h2></div>
+            <p>Meet the four signature cocktails<br/>from Barrel Tender.</p>
           </div>
           <div className="cocktail-grid">
             {cocktails.map((drink) => (
