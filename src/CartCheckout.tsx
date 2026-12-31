@@ -172,7 +172,7 @@ export default function CartCheckout() {
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
                 <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
-                {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
+                {otpSent && <label>6-DIGIT EMAIL CODE<input required type="text" inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} autoComplete="one-time-code" value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter 6-digit code"/></label>}
                 <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
                 {otpSent && <button type="button" className="continue-button" onClick={()=>{setOtpSent(false);setOtp("");setAuthMessage("");}}>CHANGE EMAIL</button>}
               </form>
@@ -192,7 +192,7 @@ export default function CartCheckout() {
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
                 <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
-                {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
+                {otpSent && <label>6-DIGIT EMAIL CODE<input required type="text" inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} autoComplete="one-time-code" value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter 6-digit code"/></label>}
                 <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
                 {otpSent && <button type="button" className="continue-button" onClick={()=>{setOtpSent(false);setOtp("");setAuthMessage("");}}>CHANGE EMAIL</button>}
               </form>
