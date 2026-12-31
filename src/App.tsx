@@ -40,7 +40,7 @@ export default function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-content">
-            <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED MEMORIES</p>
+            <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED FOR MEMORIES</p>
             <h1>Signature cocktail<br />moments, <em>made easy.</em></h1>
             <p className="hero-copy">A considered cocktail mix for your gatherings. Our mixes are non-alcoholic; add your preferred spirit separately.</p>
             <div className="hero-actions">
@@ -152,7 +152,7 @@ export default function App() {
       <CartCheckout />
 
       <footer className="footer">
-        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></a>
+        <a className="wordmark footer-wordmark" href="#home"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED FOR MEMORIES</span></a>
         <span className="footer-copy">© {new Date().getFullYear()} BARrel TENDER. ALL RIGHTS RESERVED.</span>
         <a className="back-top" href="#home">BACK TO TOP ↑</a>
       </footer>
