@@ -12,7 +12,7 @@ const cocktails = [
     pairing: "Pairs with vodka",
     serve: "Serve chilled over ice. Garnish with a rose petal or fresh lychee.",
     tone: "blush",
-    image: "/images/blood-moon.webp",
+    image: "/images/BARrel_TENDER_Blush_Theory_clean.png",
     number: "01",
   },
   {
@@ -25,7 +25,7 @@ const cocktails = [
     pairing: "Pairs with vodka",
     serve: "Serve chilled over ice. Garnish with lime or fresh strawberry.",
     tone: "voltage",
-    image: "/images/electric-dusk.webp",
+    image: "/images/BARrel_TENDER_Pink_Voltage_clean.png",
     number: "02",
   },
   {
@@ -38,7 +38,7 @@ const cocktails = [
     pairing: "Pairs with vodka",
     serve: "Serve chilled over ice. Garnish with mango or citrus.",
     tone: "tropical",
-    image: "/images/blood-moon.webp",
+    image: "/images/BARrel_TENDER_Tropical_Meltdown_clean.png",
     number: "03",
   },
   {
@@ -51,7 +51,7 @@ const cocktails = [
     pairing: "Pairs with gin",
     serve: "Serve chilled over ice. Finish with a fresh lemon or lime garnish and rosemary.",
     tone: "electric",
-    image: "/images/electric-dusk.webp",
+    image: "/images/BARrel_TENDER_Electric_Dusk_clean.png",
     number: "04",
   },
 ];
