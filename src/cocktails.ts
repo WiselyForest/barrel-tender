@@ -6,7 +6,7 @@ export const cocktails = [
     description: "A floral and fruity blend with the delicate sweetness of lychee and a hint of rose.",
     price: 2299,
     tone: "blush",
-    image: "/images/blood-moon.webp",
+    image: "/images/BARrel_TENDER_Blush_Theory_clean.png",
     number: "01",
   },
   {
@@ -16,7 +16,7 @@ export const cocktails = [
     description: "A bold, fruity spark with pink guava, ripe strawberry, lime and a subtle spicy kick.",
     price: 2299,
     tone: "voltage",
-    image: "/images/electric-dusk.webp",
+    image: "/images/BARrel_TENDER_Pink_Voltage_clean.png",
     number: "02",
   },
   {
@@ -26,7 +26,7 @@ export const cocktails = [
     description: "A lush tropical mix of mango, passionfruit and lychee, lifted with a hint of ginger.",
     price: 2299,
     tone: "tropical",
-    image: "/images/blood-moon.webp",
+    image: "/images/BARrel_TENDER_Tropical_Meltdown_clean.png",
     number: "03",
   },
   {
@@ -36,7 +36,7 @@ export const cocktails = [
     description: "A strikingly vibrant blend with citrusy notes, a touch of herbs and a shimmering finish.",
     price: 1799,
     tone: "electric",
-    image: "/images/electric-dusk.webp",
+    image: "/images/BARrel_TENDER_Electric_Dusk_clean.png",
     number: "04",
   },
 ] as const;
