@@ -24,6 +24,7 @@ export default function CartCheckout() {
   const [cart, setCart] = useState<Item[]>(loadCart);
   const [open, setOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
+  const [accountPanel, setAccountPanel] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [authMode, setAuthMode] = useState<"login"|"signup"|"otp">("login");
   const [authEmail, setAuthEmail] = useState("");
@@ -78,10 +79,12 @@ export default function CartCheckout() {
       setCart(old => { const found=old.find(x=>x.name===c.name); return found ? old.map(x=>x.name===c.name?{...x,qty:x.qty+1}:x) : [...old,{name:c.name,price:c.price,image:c.image,qty:1}]; });
       setOpen(true); setCheckout(false); setOrderMessage("");
     };
-    const show = () => setOpen(true);
+    const show = () => { setOpen(true); setAccountPanel(false); };
+    const showAccount = () => { setOpen(true); setCheckout(false); setAccountPanel(true); };
     window.addEventListener("barrel:add-to-cart",add);
     window.addEventListener("barrel:open-cart",show);
-    return () => { window.removeEventListener("barrel:add-to-cart",add); window.removeEventListener("barrel:open-cart",show); };
+    window.addEventListener("barrel:open-account",showAccount);
+    return () => { window.removeEventListener("barrel:add-to-cart",add); window.removeEventListener("barrel:open-cart",show); window.removeEventListener("barrel:open-account",showAccount); };
   }, []);
   useEffect(() => { window.localStorage.setItem("barrel-tender-cart",JSON.stringify(cart)); },[cart]);
   useEffect(() => {
@@ -138,13 +141,23 @@ export default function CartCheckout() {
     <button className="floating-cart" onClick={()=>setOpen(true)} aria-label={`Open shopping cart, ${itemCount} items`}>CART <b aria-live="polite">{itemCount}</b></button>
     {open && <div className="cart-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout?"Checkout":"Shopping cart"}>
-        <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{checkout?"Checkout":"Your cart"}</h2></div><button onClick={()=>setOpen(false)} aria-label="Close cart">×</button></div>
-        {!checkout ? <>
+        <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{accountPanel ? "Your account" : checkout?"Checkout":"Your cart"}</h2></div><button onClick={()=>setOpen(false)} aria-label="Close cart">×</button></div>
+        {accountPanel ? <>
+          {user ? <><p className="cart-note">You are signed in as {user.email || user.phone}.</p><button className="checkout-button" onClick={()=>setAccountPanel(false)}>CONTINUE SHOPPING</button><button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></> : <>
+            <p className="cart-note">Sign in or create your Barrel Tender account here, before checkout.</p>
+            <div className="checkout-form">
+              <div className="qty-control"><button onClick={()=>setAuthMode("login")}>EMAIL LOGIN</button><button onClick={()=>setAuthMode("signup")}>SIGN UP</button><button onClick={()=>setAuthMode("otp")}>MOBILE OTP</button></div>
+              {authMode==="otp" ? <form onSubmit={otp?verifyOtp:sendOtp}><label>MOBILE NUMBER<input required type="tel" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} placeholder="+91XXXXXXXXXX"/></label>{otp&&<label>OTP<input required value={otp} onChange={e=>setOtp(e.target.value)}/></label>}<button className="checkout-button" disabled={authBusy}>{otp?"VERIFY OTP":"SEND OTP"}</button></form> :
+              <form onSubmit={signIn}>{authMode==="signup"&&<label>FULL NAME<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label>}<label>EMAIL<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)}/></label><label>PASSWORD<input required type="password" minLength={6} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}/></label><button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":authMode==="signup"?"CREATE ACCOUNT":"SIGN IN"}</button></form>}
+              {authMessage&&<p className="cart-note">{authMessage}</p>}
+            </div>
+          </>}
+        </> : !checkout ? <>
           {cart.length===0 ? <div className="cart-empty"><p>Your cart is waiting for its first pour.</p><button onClick={()=>{setOpen(false);document.getElementById("cocktails")?.scrollIntoView({behavior:"smooth"});}}>EXPLORE THE COLLECTION ↗</button></div> :
           <>{cart.map(item=><div className="cart-item" key={item.name}><img src={item.image} alt=""/><div className="cart-item-info"><strong>{item.name}</strong><span>{inr(item.price)} each</span><div className="qty-control"><button onClick={()=>setCart(old=>old.map(x=>x.name===item.name?{...x,qty:x.qty-1}:x).filter(x=>x.qty>0))}>−</button><b>{item.qty}</b><button onClick={()=>setCart(old=>old.map(x=>x.name===item.name?{...x,qty:x.qty+1}:x))}>＋</button></div></div><strong>{inr(item.price*item.qty)}</strong></div>)}
           <div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><p className="cart-note">New Year BOGO: {freeQty} free jar(s) applied.</p>
           <div className="cart-total"><span>YOU PAY</span><strong>{inr(total)}</strong></div><p className="cart-note">Delivery charges, if applicable, will be confirmed by our team.</p>
-          <button className="checkout-button" onClick={()=>setCheckout(true)}>PROCEED TO CHECKOUT ↗</button><button className="continue-button" onClick={()=>setOpen(false)}>CONTINUE SHOPPING</button></>}
+          <button className="checkout-button" onClick={()=>{if(user)setCheckout(true);else setAccountPanel(true);}}>PROCEED TO CHECKOUT ↗</button><button className="continue-button" onClick={()=>setOpen(false)}>CONTINUE SHOPPING</button></>}
         </> : <>
           {!supabaseConfigured || !supabase ? <p className="cart-note">Account services are not configured yet. Please contact our team.</p> : !user ? <>
             <p className="cart-note">Sign in or create an account to save your order and delivery details.</p>
