@@ -31,7 +31,10 @@ export default function CartCheckout() {
   const [checkout, setCheckout] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
-  const total = useMemo(() => cart.reduce((s, x) => s + x.price * x.qty, 0), [cart]);
+  const subtotal = useMemo(() => cart.reduce((s, x) => s + x.price * x.qty, 0), [cart]);
+  const itemCount = useMemo(() => cart.reduce((s, x) => s + x.qty, 0), [cart]);
+  const freeQty = Math.floor(itemCount / 2);
+  const total = subtotal - freeQty * 2299;
 
   useEffect(() => {
     const add = (event: Event) => {
@@ -82,17 +85,19 @@ export default function CartCheckout() {
         {!checkout ? <>
           {cart.length === 0 ? <div className="cart-empty"><p>Your cart is waiting for its first pour.</p><button onClick={() => { setOpen(false); document.getElementById("cocktails")?.scrollIntoView({behavior:"smooth"}); }}>EXPLORE THE COLLECTION ↗</button></div> :
             <>{cart.map(item => <div className="cart-item" key={item.name}><img src={item.image} alt="" /><div className="cart-item-info"><strong>{item.name}</strong><span>{inr(item.price)} each</span><div className="qty-control"><button onClick={() => changeQty(item.name,-1)} aria-label={"Remove one "+item.name}>−</button><b>{item.qty}</b><button onClick={() => changeQty(item.name,1)} aria-label={"Add one "+item.name}>＋</button></div></div><strong>{inr(item.price*item.qty)}</strong></div>)}
-            <div className="cart-total"><span>ORDER TOTAL</span><strong>{inr(total)}</strong></div>
+            <div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div>
+            <p className="cart-note">New Year BOGO: {freeQty} free jar(s) applied. Buy 1, Get 1 Free.</p>
+            <div className="cart-total"><span>YOU PAY</span><strong>{inr(total)}</strong></div>
             <p className="cart-note">Delivery charges, if applicable, will be confirmed by our team before order acceptance.</p>
             <button className="checkout-button" onClick={() => setCheckout(true)}>PROCEED TO PAYMENT <span>↗</span></button>
             <button className="continue-button" onClick={() => setOpen(false)}>CONTINUE SHOPPING</button></>}
         </> : <>
-          <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(item=><p key={item.name}>{item.name} × {item.qty}<strong>{inr(item.qty*item.price)}</strong></p>)}<div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
+          <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(item=><p key={item.name}>{item.name} × {item.qty}<strong>{inr(item.qty*item.price)}</strong></p>)}<div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><p className="cart-note">New Year BOGO: {freeQty} free jar(s) applied.</p><div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
           <form className="checkout-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
             <label>YOUR NAME<input required value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} placeholder="Full name"/></label>
             <label>MOBILE NUMBER<input required type="tel" inputMode="numeric" pattern="[0-9+() -]{10,15}" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="10-digit mobile number"/></label>
             <label>DELIVERY ADDRESS<textarea required value={customer.address} onChange={e=>setCustomer({...customer,address:e.target.value})} placeholder="House / street / area / city / PIN code" rows={3}/></label>
-            <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code" /><p>Scan this QR code using your preferred UPI app and pay <strong>{inr(total)}</strong>.</p><small>Once payment is complete, send your order details and payment confirmation to our team.</small></div>
+            <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code" /><p>Scan this QR code using your preferred UPI app and pay <strong>{inr(total)}</strong>. Your New Year BOGO discount is already applied.</p><small>Once payment is complete, send your order details and payment confirmation to our team.</small></div>
             <button className="checkout-button" type="submit">SAVE ORDER DETAILS <span>↗</span></button>
             {submitted && <div className="order-saved"><strong>Order details ready.</strong><p>Your order details are ready. Send them to our team on WhatsApp after completing payment.</p><a href={`https://wa.me/919482769987?text=${whatsappText}`} target="_blank" rel="noreferrer">SEND ORDER ON WHATSAPP ↗</a></div>}
           </form>
