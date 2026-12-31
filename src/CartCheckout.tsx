@@ -109,9 +109,10 @@ export default function CartCheckout() {
   };
   const verifyOtp = async (e: React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
+    if (!/^\d{6}$/.test(otp)) { setAuthMessage("Enter the complete 6-digit code from your email."); return; }
     setAuthBusy(true); setAuthMessage("");
     try {
-      const result = await supabase.auth.verifyOtp({ email: authEmail, token: otp, type: "email" });
+      const result = await supabase.auth.verifyOtp({ email: authEmail.trim().toLowerCase(), token: otp, type: "email" });
       setAuthMessage(result.error ? result.error.message : "Email verified. You're signed in.");
       if (!result.error) {
         setOtp("");
