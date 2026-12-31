@@ -20,7 +20,7 @@ export default function App() {
       <div className="topline">CRAFTED COCKTAILS <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
       <header className="site-header">
         <a className="brand-lockup" href="#home" aria-label="BARrel TENDER home">
-          <img className="brand-logo-image" src="/images/barrel-tender-logo.webp" alt="BARrel TENDER, Crafted for Memories" />
+          <img className="brand-logo-image" src="/images/BG%20less%20Logo.png" alt="BARrel TENDER, Crafted for Memories" />
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? "CLOSE" : "MENU"} <span>{menuOpen ? "×" : "+"}</span>
