@@ -2,12 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cocktails, type Cocktail } from "./cocktails";
 
 type Item = Pick<Cocktail, "name" | "price" | "image"> & { qty: number };
-const cocktails: Cocktail[] = [
-  { name: "Blush Theory", spirit: "Vodka", flavours: "Lychee and rose", description: "A floral and fruity blend with delicate lychee sweetness and rose.", price: 2299, tone: "blush", image: "/images/blood-moon.webp", number: "01" },
-  { name: "Pink Voltage", spirit: "Vodka", flavours: "Pink guava, strawberry, lime and jalapeño", description: "A bold, fruity spark with a subtle spicy kick.", price: 2299, tone: "voltage", image: "/images/electric-dusk.webp", number: "02" },
-  { name: "Tropical Meltdown", spirit: "Vodka", flavours: "Mango, passionfruit, lychee and ginger", description: "A lush tropical blend with a hint of ginger.", price: 2299, tone: "tropical", image: "/images/blood-moon.webp", number: "03" },
-  { name: "Electric Dusk", spirit: "Gin", flavours: "Blue Curaçao, tonic and rosemary", description: "A vibrant citrusy blend with a touch of herbs.", price: 1799, tone: "electric", image: "/images/electric-dusk.webp", number: "04" },
-];
+
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const cocktailsByName = new Map<string, Cocktail>(cocktails.map(cocktail => [cocktail.name, cocktail]));
 
@@ -37,7 +32,12 @@ export default function CartCheckout() {
   const [checkout, setCheckout] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
-  const total = useMemo(() => cart.reduce((s, x) => s + x.price * x.qty, 0), [cart]);
+  const subtotal = useMemo(() => cart.reduce((s, x) => s + x.price * x.qty, 0), [cart]);
+  const discount = useMemo(() => {
+    const unitPrices = cart.flatMap(item => Array.from({ length: item.qty }, () => item.price)).sort((a, b) => b - a);
+    return unitPrices.reduce((sum, price, index) => index % 2 === 1 ? sum + price : sum, 0);
+  }, [cart]);
+  const total = subtotal - discount;
 
   useEffect(() => {
     const add = (event: Event) => {
@@ -77,7 +77,7 @@ export default function CartCheckout() {
 
   const changeQty = (name: string, delta: number) => setCart(old => old.map(x => x.name === name ? { ...x, qty: x.qty + delta } : x).filter(x => x.qty > 0));
   const whatsappText = encodeURIComponent(
-    `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nTotal: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
+    `Hello Barrel Tender! I'd like to place an order.\nName: ${customer.name}\nPhone: ${customer.phone}\nDelivery address: ${customer.address}\n\n${cart.map(x => `${x.name} x ${x.qty} = ${inr(x.price * x.qty)}`).join("\n")}\nSubtotal: ${inr(subtotal)}\nBuy 1 Get 1 Free discount: -${inr(discount)}\nTotal before delivery: ${inr(total)}\nI will share my payment confirmation after paying via the QR code.`
   );
 
   return <>
@@ -88,12 +88,14 @@ export default function CartCheckout() {
         {!checkout ? <>
           {cart.length === 0 ? <div className="cart-empty"><p>Your cart is waiting for its first pour.</p><button onClick={() => { setOpen(false); document.getElementById("cocktails")?.scrollIntoView({behavior:"smooth"}); }}>EXPLORE THE COLLECTION ↗</button></div> :
             <>{cart.map(item => <div className="cart-item" key={item.name}><img src={item.image} alt="" /><div className="cart-item-info"><strong>{item.name}</strong><span>{inr(item.price)} each</span><div className="qty-control"><button onClick={() => changeQty(item.name,-1)} aria-label={"Remove one "+item.name}>−</button><b>{item.qty}</b><button onClick={() => changeQty(item.name,1)} aria-label={"Add one "+item.name}>＋</button></div></div><strong>{inr(item.price*item.qty)}</strong></div>)}
+            <div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div>
+            <div className="cart-total"><span>BUY 1 GET 1 FREE</span><strong>−{inr(discount)}</strong></div>
             <div className="cart-total"><span>ORDER TOTAL</span><strong>{inr(total)}</strong></div>
-            <p className="cart-note">Delivery charges, if applicable, will be confirmed by our team before order acceptance.</p>
+            <p className="cart-note">Buy 1 Get 1 Free applies to the lower-priced jar in each pair. Delivery charges are additional and will be confirmed by our team before order acceptance.</p>
             <button className="checkout-button" onClick={() => setCheckout(true)}>PROCEED TO PAYMENT <span>↗</span></button>
             <button className="continue-button" onClick={() => setOpen(false)}>CONTINUE SHOPPING</button></>}
         </> : <>
-          <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(item=><p key={item.name}>{item.name} × {item.qty}<strong>{inr(item.qty*item.price)}</strong></p>)}<div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
+          <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(item=><p key={item.name}>{item.name} × {item.qty}<strong>{inr(item.qty*item.price)}</strong></p>)}<div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><div className="cart-total"><span>BUY 1 GET 1 FREE</span><strong>−{inr(discount)}</strong></div><div className="cart-total"><span>TOTAL BEFORE DELIVERY</span><strong>{inr(total)}</strong></div></div>
           <form className="checkout-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
             <label>YOUR NAME<input required value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} placeholder="Full name"/></label>
             <label>MOBILE NUMBER<input required type="tel" inputMode="numeric" pattern="[0-9+() -]{10,15}" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} placeholder="10-digit mobile number"/></label>
