@@ -26,10 +26,8 @@ export default function CartCheckout() {
   const [checkout, setCheckout] = useState(false);
   const [accountPanel, setAccountPanel] = useState(false);
   const [user, setUser] = useState<any>(null);
-  const [authMode, setAuthMode] = useState<"login"|"signup"|"otp">("login");
+  const [otpSent, setOtpSent] = useState(false);
   const [authEmail, setAuthEmail] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [authPhone, setAuthPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [authMessage, setAuthMessage] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
@@ -94,33 +92,32 @@ export default function CartCheckout() {
     return ()=>{document.body.style.overflow=prev;window.removeEventListener("keydown",esc);};
   },[open]);
 
-  const signIn = async (e: React.FormEvent) => {
+  const sendOtp = async (e: React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
     setAuthBusy(true); setAuthMessage("");
     try {
-      const result = authMode === "signup"
-        ? await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{full_name:customerName}}})
-        : await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});
+      const result = await supabase.auth.signInWithOtp({
+        email: authEmail,
+        options: { shouldCreateUser: true, data: { full_name: customerName } },
+      });
       if (result.error) setAuthMessage(result.error.message);
-      else if (authMode==="signup" && !result.data.session) setAuthMessage("Check your email to confirm your account, then sign in.");
-      else setAuthMessage("You're signed in.");
+      else { setOtpSent(true); setAuthMessage("We've sent a 6-digit sign-in code to your email. Check your inbox."); }
     } catch (error) {
       setAuthMessage(error instanceof Error && error.message === "Failed to fetch"
         ? "Cannot reach Supabase. Check the project URL, API key, and project status, then try again."
-        : error instanceof Error ? error.message : "Unable to connect. Please try again.");
+        : error instanceof Error ? error.message : "Unable to send the code. Please try again.");
     } finally { setAuthBusy(false); }
   };
-  const sendOtp = async (e:React.FormEvent) => {
+  const verifyOtp = async (e: React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
     setAuthBusy(true); setAuthMessage("");
-    try { const result = await supabase.auth.signInWithOtp({phone:authPhone}); setAuthMessage(result.error ? result.error.message : "OTP sent. Enter the code below."); }
-    catch { setAuthMessage("Cannot reach Supabase. Check the project URL, API key, and project status."); }
-    finally { setAuthBusy(false); }
-  };
-  const verifyOtp = async (e:React.FormEvent) => {
-    e.preventDefault(); if (!supabase) return;
-    setAuthBusy(true); const result=await supabase.auth.verifyOtp({phone:authPhone,token:otp,type:"sms"}); setAuthBusy(false);
-    setAuthMessage(result.error ? result.error.message : "Phone verified and signed in.");
+    try {
+      const result = await supabase.auth.verifyOtp({ email: authEmail, token: otp, type: "email" });
+      setAuthMessage(result.error ? result.error.message : "Email verified. You're signed in.");
+      if (!result.error) { setOtp(""); setOtpSent(false); setAccountPanel(false); }
+    } catch (error) {
+      setAuthMessage(error instanceof Error ? error.message : "Unable to verify the code. Please try again.");
+    } finally { setAuthBusy(false); }
   };
   const saveAddress = async (e:React.FormEvent) => {
     e.preventDefault(); if(!supabase||!user)return;
@@ -152,9 +149,14 @@ export default function CartCheckout() {
           {user ? <><p className="cart-note">You are signed in as {user.email || user.phone}.</p><button className="checkout-button" onClick={()=>setAccountPanel(false)}>CONTINUE SHOPPING</button><button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></> : <>
             <p className="cart-note">Sign in or create your Barrel Tender account here, before checkout.</p>
             <div className="checkout-form">
-              <div className="account-auth-tabs"><button type="button" className={authMode==="login"?"active":""} onClick={()=>setAuthMode("login")}>EMAIL LOGIN</button><button type="button" className={authMode==="signup"?"active":""} onClick={()=>setAuthMode("signup")}>SIGN UP</button><button type="button" className={authMode==="otp"?"active":""} onClick={()=>setAuthMode("otp")}>MOBILE OTP</button></div>
-              {authMode==="otp" ? <form onSubmit={otp?verifyOtp:sendOtp}><label>MOBILE NUMBER<input required type="tel" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} placeholder="+91XXXXXXXXXX"/></label>{otp&&<label>OTP<input required value={otp} onChange={e=>setOtp(e.target.value)}/></label>}<button className="checkout-button" disabled={authBusy}>{otp?"VERIFY OTP":"SEND OTP"}</button></form> :
-              <form onSubmit={signIn}>{authMode==="signup"&&<label>FULL NAME<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label>}<label>EMAIL<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)}/></label><label>PASSWORD<input required type="password" minLength={6} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}/></label><button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":authMode==="signup"?"CREATE ACCOUNT":"SIGN IN"}</button></form>}
+              <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
+              <form onSubmit={otpSent?verifyOtp:sendOtp}>
+                {!otpSent && <label>FULL NAME<input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="Your name"/></label>}
+                <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
+                {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
+                <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
+                {otpSent && <button type="button" className="continue-button" onClick={()=>{setOtpSent(false);setOtp("");setAuthMessage("");}}>CHANGE EMAIL</button>}
+              </form>}
               {authMessage&&<p className="cart-note">{authMessage}</p>}
             </div>
           </>}
@@ -168,9 +170,14 @@ export default function CartCheckout() {
           {!supabaseConfigured || !supabase ? <p className="cart-note">Account services are not configured yet. Please contact our team.</p> : !user ? <>
             <p className="cart-note">Sign in or create an account to save your order and delivery details.</p>
             <div className="checkout-form">
-              <div className="qty-control"><button onClick={()=>setAuthMode("login")}>EMAIL LOGIN</button><button onClick={()=>setAuthMode("signup")}>SIGN UP</button><button onClick={()=>setAuthMode("otp")}>MOBILE OTP</button></div>
-              {authMode==="otp" ? <form onSubmit={otp?verifyOtp:sendOtp}><label>MOBILE NUMBER<input required type="tel" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} placeholder="+91XXXXXXXXXX"/></label>{otp&&<label>OTP<input required value={otp} onChange={e=>setOtp(e.target.value)} /></label>}<button className="checkout-button" disabled={authBusy}>{otp?"VERIFY OTP":"SEND OTP"}</button></form> :
-              <form onSubmit={signIn}>{authMode==="signup"&&<label>FULL NAME<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label>}<label>EMAIL<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)}/></label><label>PASSWORD<input required type="password" minLength={6} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}/></label><button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":authMode==="signup"?"CREATE ACCOUNT":"SIGN IN"}</button></form>}
+              <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
+              <form onSubmit={otpSent?verifyOtp:sendOtp}>
+                {!otpSent && <label>FULL NAME<input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="Your name"/></label>}
+                <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
+                {otpSent && <label>6-DIGIT EMAIL CODE<input required inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="Enter the code"/></label>}
+                <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
+                {otpSent && <button type="button" className="continue-button" onClick={()=>{setOtpSent(false);setOtp("");setAuthMessage("");}}>CHANGE EMAIL</button>}
+              </form>}
               {authMessage&&<p className="cart-note">{authMessage}</p>}
             </div>
           </> : <>
