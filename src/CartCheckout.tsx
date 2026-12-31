@@ -66,7 +66,7 @@ export default function CartCheckout() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const current = session?.user ?? null;
       setUser(current);
-      if (current) { void loadAddresses(current.id); }
+      if (current) { void loadAddresses(current.id); void loadProfileAndOrders(current.id); }
       else { setAddresses([]); setSelectedAddress(""); setProfileRole("customer"); setCustomerOrders([]); setAdminOpen(false); }
     });
     return () => listener.subscription.unsubscribe();
