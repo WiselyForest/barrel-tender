@@ -34,7 +34,7 @@ export const cocktails = [
     spirit: "Gin",
     flavours: "Blue curaçao, tonic and rosemary.",
     description: "A crisp, aromatic and vibrant cocktail with a refreshing botanical finish.",
-    price: 1799,
+    price: 2299,
     tone: "golden-mirage",
     image: "/images/cocktails/golden-mirage-2.svg",
     number: "04",
