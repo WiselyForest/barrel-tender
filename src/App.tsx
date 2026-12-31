@@ -29,6 +29,7 @@ export default function App() {
         <nav id="primary-navigation" className={menuOpen ? "navigation navigation-open" : "navigation"}>
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#cocktails" onClick={closeMenu}>Our Cocktails</a>
+          <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-account"))}>Account <span>♙</span></button>
           <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}>Cart <span>🛒</span></button>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
           <a href="#story" onClick={closeMenu}>About Us</a>
