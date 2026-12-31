@@ -166,12 +166,3 @@
 .cart-total span{font-size:9px;letter-spacing:1.8px}
 .cart-total strong{font-size:29px}
 @media(max-width:600px){.cart-backdrop{padding:0}.cart-drawer{width:100%;border:0;border-radius:0;padding:24px 22px max(28px,env(safe-area-inset-bottom));}.cart-heading{padding-bottom:20px;margin-bottom:18px}.cart-heading h2{font-size:39px}.checkout-summary{margin-top:8px}.payment-qr-card{padding:22px 14px}.payment-qr-image{width:min(100%,270px)}}
-
-/* Navigation labels use the requested Playfair Display editorial serif */
-.navigation{font-family:"Playfair Display",serif;font-size:14px;font-weight:400;letter-spacing:.1px;gap:clamp(18px,2.4vw,34px)}
-.navigation>a:not(.nav-button){font-family:"Playfair Display",serif;font-size:14px;font-weight:400;letter-spacing:.1px}
-.navigation .header-icon-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #c3a16c;background:transparent;color:#332820;font-family:"Playfair Display",serif;font-size:14px;font-weight:400;letter-spacing:.1px;cursor:pointer}
-.navigation .header-icon-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.navigation .header-icon-link:hover{background:#eee3d2;color:#65472b}
-.menu-toggle{font-family:"Playfair Display",serif;font-size:13px;letter-spacing:.5px}
-@media(max-width:800px){.navigation{gap:18px}.navigation>a:not(.nav-button),.navigation .header-icon-link{font-size:18px}.navigation .header-icon-link{justify-content:flex-start;padding:11px 13px}}
