@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { cocktails, type Cocktail } from "./cocktails";
 import { supabase, supabaseConfigured } from "./supabase";
+import AdminDashboard from "./AdminDashboard";
 
 type Item = Pick<Cocktail, "name" | "price" | "image"> & { qty: number };
 type Address = { id: string; label: string; recipient_name: string; phone: string; line1: string; line2: string | null; city: string; state: string; postal_code: string; is_default: boolean };
@@ -37,6 +38,9 @@ export default function CartCheckout() {
   const [addingAddress, setAddingAddress] = useState(false);
   const [orderMessage, setOrderMessage] = useState("");
   const [savingOrder, setSavingOrder] = useState(false);
+  const [profileRole, setProfileRole] = useState("customer");
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [customerOrders, setCustomerOrders] = useState<any[]>([]);
   const subtotal = useMemo(() => cart.reduce((s,x)=>s+x.price*x.qty,0),[cart]);
   const itemCount = useMemo(() => cart.reduce((s,x)=>s+x.qty,0),[cart]);
   const freeQty = Math.floor(itemCount/2);
@@ -57,13 +61,13 @@ export default function CartCheckout() {
     supabase.auth.getSession().then(({data}) => {
       const current = data.session?.user ?? null;
       setUser(current);
-      if (current) { void loadAddresses(current.id); }
+      if (current) { void loadAddresses(current.id); void loadProfileAndOrders(current.id); }
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const current = session?.user ?? null;
       setUser(current);
       if (current) { void loadAddresses(current.id); }
-      else { setAddresses([]); setSelectedAddress(""); }
+      else { setAddresses([]); setSelectedAddress(""); setProfileRole("customer"); setCustomerOrders([]); setAdminOpen(false); }
     });
     return () => listener.subscription.unsubscribe();
   }, []);
@@ -90,6 +94,15 @@ export default function CartCheckout() {
     const prev=document.body.style.overflow; document.body.style.overflow="hidden"; window.addEventListener("keydown",esc);
     return ()=>{document.body.style.overflow=prev;window.removeEventListener("keydown",esc);};
   },[open]);
+
+  const loadProfileAndOrders = async (uid: string) => {
+    if (!supabase) return;
+    const [{data:profile},{data:orders}] = await Promise.all([
+      supabase.from("profiles").select("role").eq("id",uid).maybeSingle(),
+      supabase.from("orders").select("id,total,status,payment_status,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(30)
+    ]);
+    setProfileRole(profile?.role || "customer"); setCustomerOrders(orders || []);
+  };
 
   const sendOtp = async (e: React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
@@ -149,9 +162,13 @@ export default function CartCheckout() {
     {open && <div className="cart-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout?"Checkout":"Shopping cart"}>
         <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{accountPanel ? "Your account" : checkout?"Checkout":"Your cart"}</h2></div><button onClick={()=>setOpen(false)} aria-label="Close cart">×</button></div>
-        {accountPanel ? <>
+        {adminOpen ? <AdminDashboard onClose={()=>setAdminOpen(false)} /> : accountPanel ? <>
           {user ? <>
             <p className="cart-note">You are signed in as {user.email || user.phone}.</p>
+            {profileRole === "admin" && <button className="checkout-button" onClick={()=>setAdminOpen(true)}>OPEN PRIVATE ORDER DESK ↗</button>}
+            <section className="customer-order-history"><div className="section-label">YOUR ORDER HISTORY</div>
+              {customerOrders.length===0?<p className="cart-note">Your first BARrel TENDER order will appear here.</p>:customerOrders.map(o=><article className="customer-order-row" key={o.id}><div><strong>Order #{o.id.slice(0,8).toUpperCase()}</strong><small>{new Date(o.created_at).toLocaleDateString("en-IN")}</small></div><div><strong>{inr(o.total)}</strong><small>{o.status} · payment {o.payment_status}</small></div></article>)}
+            </section>
             <div className="checkout-form">
               {addresses.length > 0 && <><label>SAVED DELIVERY ADDRESSES<select value={selectedAddress} onChange={e=>setSelectedAddress(e.target.value)}><option value="">Select an address</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>{addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}</>}
               {addresses.length===0 && <p className="cart-note">Add your delivery address to complete your account setup.</p>}
