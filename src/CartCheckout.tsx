@@ -25,11 +25,6 @@ export default function CartCheckout() {
   const [open, setOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [accountPanel, setAccountPanel] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [adminPanel, setAdminPanel] = useState(false);
-  const [adminOrders, setAdminOrders] = useState<any[]>([]);
-  const [adminSearch, setAdminSearch] = useState("");
-  const [adminLoading, setAdminLoading] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [authMode, setAuthMode] = useState<"login"|"signup"|"otp">("login");
   const [authEmail, setAuthEmail] = useState("");
@@ -49,9 +44,9 @@ export default function CartCheckout() {
   const itemCount = useMemo(() => cart.reduce((s,x)=>s+x.qty,0),[cart]);
   const freeQty = Math.floor(itemCount/2);
   const discount = freeQty * 2299;
-  const total = subtotal - discount;\n  const filteredAdminOrders = adminOrders.filter(o=>[o.id,o.customer_name,o.phone,o.status,o.payment_status].join(" ").toLowerCase().includes(adminSearch.toLowerCase()));\n  const adminRevenue = adminOrders.filter(o=>o.payment_status==="confirmed" && o.status!=="cancelled").reduce((sum,o)=>sum+Number(o.total||0),0);
+  const total = subtotal - discount;
 
-  const loadRole = async (uid: string) => {\n    if (!supabase) return;\n    const { data } = await supabase.from("profiles").select("role").eq("id",uid).maybeSingle();\n    setIsAdmin(data?.role === "admin");\n  };\n  const refreshAdminOrders = async () => {\n    if (!supabase) return;\n    setAdminLoading(true);\n    const { data, error } = await supabase.from("orders").select("*, order_items(*)").order("created_at",{ascending:false});\n    setAdminLoading(false);\n    if (error) { setAuthMessage(error.message); return; }\n    setAdminOrders(data || []);\n  };\n  const updateAdminOrder = async (id:string, patch:Record<string,string>) => {\n    if (!supabase) return;\n    const { error } = await supabase.from("orders").update(patch).eq("id",id);\n    if (error) { setAuthMessage(error.message); return; }\n    setAdminOrders(old=>old.map(o=>o.id===id?{...o,...patch}:o));\n  };\n  const exportAdminCsv = () => {\n    const rows = [["Order ID","Date","Customer","Phone","Address","Items","Subtotal","Discount","Total","Payment","Status"],...filteredAdminOrders.map(o=>[o.id,o.created_at,o.customer_name,o.phone,JSON.stringify(o.delivery_address),(o.order_items||[]).map((i:any)=>i.product_name+" x "+i.quantity).join("; "),o.subtotal,o.discount,o.total,o.payment_status,o.status])];\n    const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const loadAddresses = async (uid: string) => {
     if (!supabase) return;
     const { data, error } = await supabase.from("addresses").select("*").eq("user_id",uid).order("is_default",{ascending:false}).order("created_at",{ascending:false});
     if (error) { setAuthMessage(error.message); return; }
@@ -65,7 +60,7 @@ export default function CartCheckout() {
     supabase.auth.getSession().then(({data}) => {
       const current = data.session?.user ?? null;
       setUser(current);
-      if (current) { setCustomerName(current.user_metadata?.full_name || ""); void loadAddresses(current.id); void loadRole(current.id); } else { setIsAdmin(false); setAdminPanel(false); }
+      if (current) { setCustomerName(current.user_metadata?.full_name || ""); void loadAddresses(current.id); }
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const current = session?.user ?? null;
@@ -102,19 +97,25 @@ export default function CartCheckout() {
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
     setAuthBusy(true); setAuthMessage("");
-    const result = authMode === "signup"
-      ? await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{full_name:customerName}}})
-      : await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});
-    setAuthBusy(false);
-    if (result.error) setAuthMessage(result.error.message);
-    else if (authMode==="signup" && !result.data.session) setAuthMessage("Check your email to confirm your account, then sign in.");
-    else setAuthMessage("You're signed in.");
+    try {
+      const result = authMode === "signup"
+        ? await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{full_name:customerName}}})
+        : await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});
+      if (result.error) setAuthMessage(result.error.message);
+      else if (authMode==="signup" && !result.data.session) setAuthMessage("Check your email to confirm your account, then sign in.");
+      else setAuthMessage("You're signed in.");
+    } catch (error) {
+      setAuthMessage(error instanceof Error && error.message === "Failed to fetch"
+        ? "Cannot reach Supabase. Check the project URL, API key, and project status, then try again."
+        : error instanceof Error ? error.message : "Unable to connect. Please try again.");
+    } finally { setAuthBusy(false); }
   };
   const sendOtp = async (e:React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
     setAuthBusy(true); setAuthMessage("");
-    const result = await supabase.auth.signInWithOtp({phone:authPhone});
-    setAuthBusy(false); setAuthMessage(result.error ? result.error.message : "OTP sent. Enter the code below.");
+    try { const result = await supabase.auth.signInWithOtp({phone:authPhone}); setAuthMessage(result.error ? result.error.message : "OTP sent. Enter the code below."); }
+    catch { setAuthMessage("Cannot reach Supabase. Check the project URL, API key, and project status."); }
+    finally { setAuthBusy(false); }
   };
   const verifyOtp = async (e:React.FormEvent) => {
     e.preventDefault(); if (!supabase) return;
@@ -147,11 +148,11 @@ export default function CartCheckout() {
     {open && <div className="cart-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
       <aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={checkout?"Checkout":"Shopping cart"}>
         <div className="cart-heading"><div><span>BARREL TENDER / YOUR ORDER</span><h2>{accountPanel ? "Your account" : checkout?"Checkout":"Your cart"}</h2></div><button onClick={()=>setOpen(false)} aria-label="Close cart">×</button></div>
-        {adminPanel ? <section className="checkout-form">\n          <p className="cart-note">BARREL TENDER / PRIVATE ADMIN</p><h3>Order management</h3>\n          <div className="cart-total"><span>ORDERS</span><strong>{adminOrders.length}</strong></div><div className="cart-total"><span>CONFIRMED REVENUE</span><strong>{inr(adminRevenue)}</strong></div>\n          <input aria-label="Search orders" placeholder="Search customer, phone or order ID" value={adminSearch} onChange={e=>setAdminSearch(e.target.value)}/>\n          <div className="qty-control"><button onClick={refreshAdminOrders}>{adminLoading?"LOADING...":"REFRESH ORDERS"}</button><button onClick={exportAdminCsv}>EXPORT CSV</button><button onClick={()=>setAdminPanel(false)}>BACK TO ACCOUNT</button></div>\n          {filteredAdminOrders.map(o=><article key={o.id} className="checkout-summary" style={{border:"1px solid #ddd",padding:12,marginTop:12}}>\n            <strong>#{o.id.slice(0,8)} · {o.customer_name}</strong><p>{o.phone}</p><p>{o.delivery_address?.line1}, {o.delivery_address?.line2} {o.delivery_address?.city}, {o.delivery_address?.state} {o.delivery_address?.postal_code}</p>\n            {(o.order_items||[]).map((i:any)=><p key={i.id}>{i.product_name} × {i.quantity} <strong>{inr(i.line_total)}</strong></p>)}\n            <p>Subtotal {inr(o.subtotal)} · Discount {inr(o.discount)} · Total {inr(o.total)}</p>\n            <label>PAYMENT STATUS<select value={o.payment_status} onChange={e=>updateAdminOrder(o.id,{payment_status:e.target.value})}><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="refunded">Refunded</option></select></label>\n            <label>ORDER STATUS<select value={o.status} onChange={e=>updateAdminOrder(o.id,{status:e.target.value})}>{["pending","confirmed","preparing","dispatched","delivered","cancelled"].map(v=><option key={v} value={v}>{v[0].toUpperCase()+v.slice(1)}</option>)}</select></label>\n            <small>{new Date(o.created_at).toLocaleString("en-IN")}</small></article>)}\n          {filteredAdminOrders.length===0&&<p className="cart-note">No matching orders.</p>}\n        </section> : accountPanel ? <>
-          {user ? <><p className="cart-note">You are signed in as {user.email || user.phone}.</p>{isAdmin&&<button className="checkout-button" onClick={()=>{setAdminPanel(true);void refreshAdminOrders();}}>OPEN ADMIN DASHBOARD ↗</button>}<button className="checkout-button" onClick={()=>setAccountPanel(false)}>CONTINUE SHOPPING</button><button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></> : <>
+        {accountPanel ? <>
+          {user ? <><p className="cart-note">You are signed in as {user.email || user.phone}.</p><button className="checkout-button" onClick={()=>setAccountPanel(false)}>CONTINUE SHOPPING</button><button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></> : <>
             <p className="cart-note">Sign in or create your Barrel Tender account here, before checkout.</p>
             <div className="checkout-form">
-              <div className="qty-control"><button onClick={()=>setAuthMode("login")}>EMAIL LOGIN</button><button onClick={()=>setAuthMode("signup")}>SIGN UP</button><button onClick={()=>setAuthMode("otp")}>MOBILE OTP</button></div>
+              <div className="account-auth-tabs"><button type="button" className={authMode==="login"?"active":""} onClick={()=>setAuthMode("login")}>EMAIL LOGIN</button><button type="button" className={authMode==="signup"?"active":""} onClick={()=>setAuthMode("signup")}>SIGN UP</button><button type="button" className={authMode==="otp"?"active":""} onClick={()=>setAuthMode("otp")}>MOBILE OTP</button></div>
               {authMode==="otp" ? <form onSubmit={otp?verifyOtp:sendOtp}><label>MOBILE NUMBER<input required type="tel" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} placeholder="+91XXXXXXXXXX"/></label>{otp&&<label>OTP<input required value={otp} onChange={e=>setOtp(e.target.value)}/></label>}<button className="checkout-button" disabled={authBusy}>{otp?"VERIFY OTP":"SEND OTP"}</button></form> :
               <form onSubmit={signIn}>{authMode==="signup"&&<label>FULL NAME<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label>}<label>EMAIL<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)}/></label><label>PASSWORD<input required type="password" minLength={6} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}/></label><button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":authMode==="signup"?"CREATE ACCOUNT":"SIGN IN"}</button></form>}
               {authMessage&&<p className="cart-note">{authMessage}</p>}
