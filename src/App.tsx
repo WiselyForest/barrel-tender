@@ -19,9 +19,9 @@ export default function App() {
     <>
       <div className="topline">CRAFTED COCKTAILS <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Barrel Tender home">
-          <span className="wordmark-main">BARREL TENDER</span>
-          <span className="wordmark-sub">CRAFTED MEMORIES</span>
+        <a className="brand-lockup" href="#home" aria-label="BARrel TENDER home">
+          <span className="brand-emblem" aria-hidden="true">BT</span>
+          <span className="brand-type"><span className="wordmark-main">BARrel TENDER</span><span className="wordmark-sub">CRAFTED MEMORIES</span></span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? "CLOSE" : "MENU"} <span>{menuOpen ? "×" : "+"}</span>
@@ -29,8 +29,8 @@ export default function App() {
         <nav id="primary-navigation" className={menuOpen ? "navigation navigation-open" : "navigation"}>
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#cocktails" onClick={closeMenu}>Our Cocktails</a>
-          <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-account"))}>Account <span>♙</span></button>
-          <button className="header-cart" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}>Cart <span>🛒</span></button>
+          <button className="header-icon-link" aria-label="Your account" title="Your account" onClick={() => window.dispatchEvent(new Event("barrel:open-account"))}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.4 2.8-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/></svg></button>
+          <button className="header-icon-link" aria-label="Shopping bag" title="Shopping bag" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
           <a href="#story" onClick={closeMenu}>About Us</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
