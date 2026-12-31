@@ -62,7 +62,7 @@ export default function CartCheckout() {
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const current = session?.user ?? null;
       setUser(current);
-      if (current) { setCustomerName(current.user_metadata?.full_name || ""); void loadAddresses(current.id); }
+      if (current) { void loadAddresses(current.id); }
       else { setAddresses([]); setSelectedAddress(""); }
     });
     return () => listener.subscription.unsubscribe();
@@ -161,7 +161,7 @@ export default function CartCheckout() {
                 <label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>
                 {(["line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}
                 <button className="checkout-button">SAVE ADDRESS</button>
-              </form>
+              </form>}
             </div>
             <button className="checkout-button" onClick={()=>{setAccountPanel(false);if(cart.length)setCheckout(true);}}>CONTINUE</button>
             <button className="continue-button" onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button>
@@ -205,7 +205,7 @@ export default function CartCheckout() {
               {addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}</>}
               {addresses.length===0 && <p className="cart-note">Add your delivery address to continue. We'll save it securely for future orders.</p>}
               <button className="continue-button" onClick={()=>setAddingAddress(!addingAddress)}>{addingAddress?"CANCEL":addresses.length===0?"＋ ADD DELIVERY ADDRESS":"＋ ADD NEW ADDRESS"}</button>
-              {addingAddress&&<form onSubmit={saveAddress}><label>RECIPIENT NAME<input required value={addressForm.recipient_name} onChange={e=>setAddressForm({...addressForm,recipient_name:e.target.value})}/></label><label>MOBILE NUMBER<input required type="tel" value={addressForm.phone} onChange={e=>setAddressForm({...addressForm,phone:e.target.value})}/></label><label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>{(["line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}<button className="checkout-button">SAVE ADDRESS</button></form>
+              {addingAddress&&<form onSubmit={saveAddress}><label>RECIPIENT NAME<input required value={addressForm.recipient_name} onChange={e=>setAddressForm({...addressForm,recipient_name:e.target.value})}/></label><label>MOBILE NUMBER<input required type="tel" value={addressForm.phone} onChange={e=>setAddressForm({...addressForm,phone:e.target.value})}/></label><label>ADDRESS LABEL<input required value={addressForm.label} onChange={e=>setAddressForm({...addressForm,label:e.target.value})}/></label>{(["line1","line2","city","state","postal_code"] as const).map(k=><label key={k}>{({line1:"ADDRESS LINE 1",line2:"ADDRESS LINE 2",city:"CITY",state:"STATE",postal_code:"PIN CODE"})[k]}<input required={k!=="line2"} value={addressForm[k]} onChange={e=>setAddressForm({...addressForm,[k]:e.target.value})}/></label>)}<button className="checkout-button">SAVE ADDRESS</button></form>}
               <div className="payment-qr-card"><h3>Scan to pay</h3><img className="payment-qr-image" src="/images/PaymentQR.jpeg" alt="Payment QR code"/><p>Pay <strong>{inr(total)}</strong> via UPI. Our team will verify payment manually.</p></div>
               <button className="checkout-button" disabled={savingOrder||!cart.length||!selectedAddress} onClick={placeOrder}>{savingOrder?"SAVING ORDER...":"PLACE ORDER ↗"}</button>
               {orderMessage&&<div className="order-saved"><strong>{orderMessage}</strong></div>}
