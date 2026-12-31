@@ -2,17 +2,5 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm install",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/maintenance.html",
-      "permanent": false
-    },
-    {
-      "source": "/:path((?!maintenance\\.html).*)",
-      "destination": "/maintenance.html",
-      "permanent": false
-    }
-  ]
+  "installCommand": "npm install"
 }
