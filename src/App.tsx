@@ -49,7 +49,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-visual">
-            <img className="hero-photo" src="/images/barrel-tender-hero.webp" alt="Cocktails and a brass shaker set out for an evening gathering" fetchPriority="high" />
+            <img className="hero-photo" src="/images/BG%20for%20WEB.png" alt="Cocktails and a brass shaker set out for an evening gathering" fetchPriority="high" />
             <div className="hero-image-caption"><span>POUR / CONNECT / REMEMBER</span><strong>A little more occasion.</strong></div>
           </div>
         </section>
