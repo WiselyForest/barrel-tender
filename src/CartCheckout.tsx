@@ -43,9 +43,7 @@ export default function CartCheckout() {
   const [customerOrders, setCustomerOrders] = useState<any[]>([]);
   const subtotal = useMemo(() => cart.reduce((s,x)=>s+x.price*x.qty,0),[cart]);
   const itemCount = useMemo(() => cart.reduce((s,x)=>s+x.qty,0),[cart]);
-  const freeQty = Math.floor(itemCount/2);
-  const discount = freeQty * 2299;
-  const total = subtotal - discount;
+  const total = subtotal;
 
   const loadAddresses = async (uid: string) => {
     if (!supabase) return;
@@ -148,7 +146,7 @@ export default function CartCheckout() {
     if(!address){setOrderMessage("Please select or add a delivery address.");return;}
     setSavingOrder(true);setOrderMessage("");
     const deliveryAddress={recipient_name:address.recipient_name,phone:address.phone,line1:address.line1,line2:address.line2,city:address.city,state:address.state,postal_code:address.postal_code};
-    const {data,error}=await supabase.from("orders").insert({user_id:user.id,customer_name:address.recipient_name,phone:address.phone,delivery_address:deliveryAddress,subtotal,discount,total}).select("id").single();
+    const {data,error}=await supabase.from("orders").insert({user_id:user.id,customer_name:address.recipient_name,phone:address.phone,delivery_address:deliveryAddress,subtotal,discount:0,total}).select("id").single();
     if(error){setOrderMessage(error.message);setSavingOrder(false);return;}
     const orderId=data.id as string;
     const {error:itemError}=await supabase.from("order_items").insert(cart.map(x=>({order_id:orderId,product_name:x.name,unit_price:x.price,quantity:x.qty,line_total:x.price*x.qty})));
@@ -199,8 +197,7 @@ export default function CartCheckout() {
         </> : !checkout ? <>
           {cart.length===0 ? <div className="cart-empty"><p>Your cart is waiting for its first pour.</p><button onClick={()=>{setOpen(false);document.getElementById("cocktails")?.scrollIntoView({behavior:"smooth"});}}>EXPLORE THE COLLECTION ↗</button></div> :
           <>{cart.map(item=><div className="cart-item" key={item.name}><img src={item.image} alt=""/><div className="cart-item-info"><strong>{item.name}</strong><span>{inr(item.price)} each</span><div className="qty-control"><button onClick={()=>setCart(old=>old.map(x=>x.name===item.name?{...x,qty:x.qty-1}:x).filter(x=>x.qty>0))}>−</button><b>{item.qty}</b><button onClick={()=>setCart(old=>old.map(x=>x.name===item.name?{...x,qty:x.qty+1}:x))}>＋</button></div></div><strong>{inr(item.price*item.qty)}</strong></div>)}
-          <div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><p className="cart-note">{freeQty > 0 ? `New Year BOGO: ${freeQty} free jar(s) applied.` : itemCount % 2 === 1 ? "New Year BOGO: Add one more jar to get your second jar free." : "New Year BOGO: Add any two jars and one is free."}</p>
-          <div className="cart-total"><span>YOU PAY</span><strong>{inr(total)}</strong></div><p className="cart-note">Delivery charges, if applicable, will be confirmed by our team.</p>
+          <div className="cart-total"><span>TOTAL</span><strong>{inr(total)}</strong></div><p className="cart-note">Delivery charges, if applicable, will be confirmed by our team.</p>
           <button className="checkout-button" onClick={()=>{if(user)setCheckout(true);else setAccountPanel(true);}}>PROCEED TO CHECKOUT ↗</button><button className="continue-button" onClick={()=>setOpen(false)}>CONTINUE SHOPPING</button></>}
         </> : <>
           {!supabaseConfigured || !supabase ? <p className="cart-note">Account services are not configured yet. Please contact our team.</p> : !user ? <>
@@ -217,7 +214,7 @@ export default function CartCheckout() {
             </div>
           </> : <>
             <p className="cart-note">Signed in as {user.email || user.phone}. <button onClick={()=>supabase?.auth.signOut()}>SIGN OUT</button></p>
-            <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(x=><p key={x.name}>{x.name} × {x.qty}<strong>{inr(x.price*x.qty)}</strong></p>)}<div className="cart-total"><span>SUBTOTAL</span><strong>{inr(subtotal)}</strong></div><p className="cart-note">BOGO discount: −{inr(discount)}</p><div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
+            <div className="checkout-summary"><span>ORDER SUMMARY</span>{cart.map(x=><p key={x.name}>{x.name} × {x.qty}<strong>{inr(x.price*x.qty)}</strong></p>)}<div className="cart-total"><span>TOTAL PAYABLE</span><strong>{inr(total)}</strong></div></div>
             <div className="checkout-form">
               {addresses.length>0 && <><label>DELIVERY ADDRESS<select value={selectedAddress} onChange={e=>setSelectedAddress(e.target.value)}><option value="">Select an address</option>{addresses.map(a=><option key={a.id} value={a.id}>{a.label}: {a.line1}, {a.city}</option>)}</select></label>
               {addresses.filter(a=>a.id===selectedAddress).map(a=><p className="cart-note" key={a.id}>{a.recipient_name}, {a.phone}<br/>{a.line1} {a.line2}, {a.city}, {a.state} {a.postal_code}</p>)}</>}
