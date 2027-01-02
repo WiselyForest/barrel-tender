@@ -110,7 +110,6 @@ export default function App() {
               </article>
             ))}
           </div>
-          <p className="collection-note"><strong>NEW YEAR OFFER: BUY 1, GET 1 FREE.</strong> Add any two jars to your cart and one is on us.</p>
           <p className="collection-note">Enjoy each premix with your preferred spirit or serve it alcohol-free as a mocktail. Alcohol is not included.</p>
           <p className="collection-note">For availability and ordering, contact the BARrel TENDER team.</p>
         </section>
