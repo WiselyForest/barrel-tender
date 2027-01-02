@@ -17,7 +17,7 @@ export default function App() {
 
   return (
     <>
-      <div className="topline">CRAFTED COCKTAILS <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
+      <div className="topline">CURATED PRE-MIXES <span>✦</span> MADE FOR MEMORABLE GATHERINGS</div>
       <header className="site-header">
         <a className="brand-lockup" href="#home" aria-label="BARrel TENDER home">
           <img className="brand-logo-image" src="/images/BG%20less%20Logo.png" alt="BARrel TENDER, Crafted for Memories" />
@@ -27,7 +27,7 @@ export default function App() {
         </button>
         <nav id="primary-navigation" className={menuOpen ? "navigation navigation-open" : "navigation"}>
           <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#cocktails" onClick={closeMenu}>Our Cocktails</a>
+          <a href="#cocktails" onClick={closeMenu}>Our Premixes</a>
           <button className="header-icon-link" aria-label="Your account" title="Your account" onClick={() => window.dispatchEvent(new Event("barrel:open-account"))}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.4 2.8-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/></svg></button>
           <button className="header-icon-link" aria-label="Shopping bag" title="Shopping bag" onClick={() => window.dispatchEvent(new Event("barrel:open-cart"))}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></button>
           <a href="#experience" onClick={closeMenu}>The Experience</a>
@@ -41,8 +41,9 @@ export default function App() {
         <section className="hero" id="home">
           <div className="hero-content">
             <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED FOR MEMORIES</p>
-            <h1>Signature cocktail<br />moments, <em>made easy.</em></h1>
-            <p className="hero-copy">A considered cocktail mix for your gatherings. Our mixes are non-alcoholic; add your preferred spirit separately.</p>
+            <h1>Cocktail or Mocktail?<br /><em>The Choice Is Yours.</em></h1>
+            <p className="hero-copy">One thoughtfully curated premix, multiple ways to enjoy. Add your favourite spirit or pair it with a non-alcoholic mixer to create a drink that suits your taste.</p>
+            <p className="hero-signoff">BARrel TENDER — Crafted for Memories.</p>
             <div className="hero-actions">
               <a className="gold-button" href="#cocktails">Explore the collection <span>→</span></a>
               <a className="hero-secondary" href="#contact">Enquire for your event <span>↗</span></a>
@@ -88,7 +89,7 @@ export default function App() {
         <section className="collection section" id="cocktails">
           <div className="collection-head">
             <div><div className="section-label">03 / THE SIGNATURE COLLECTION</div><h2>Four signatures.<br/><em>Find your pour.</em></h2></div>
-            <p>Meet the four signature cocktails<br/>from Barrel Tender.</p>
+            <p>Meet the four thoughtfully curated premixes<br/>from BARrel TENDER.</p>
           </div>
           <div className="cocktail-grid">
             {cocktails.map((drink) => (
