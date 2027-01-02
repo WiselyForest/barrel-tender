@@ -280,26 +280,3 @@
   .collection-note{font-size:12px}
   .footer-copy,.back-top{font-size:9px}
 }
-
-
-/* Use the uploaded BG for WEB image as the site-wide visual backdrop */
-:root{--site-bg-image:url("/images/BG%20for%20WEB.png")}
-body{background-color:#f4eee5;background-image:linear-gradient(rgba(247,241,232,.86),rgba(247,241,232,.86)),var(--site-bg-image);background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
-main{background:transparent}
-.site-header{background:rgba(248,244,237,.92)}
-.topline{background:rgba(36,30,27,.97)}
-.story,.ritual,.contact{background:rgba(248,244,237,.88);backdrop-filter:blur(2px)}
-.collection{background:rgba(234,226,215,.92)}
-.footer,.legal-note{background:rgba(37,29,32,.97)}
-@media(max-width:800px){body{background-attachment:scroll}}
-
-
-/* Let the uploaded website artwork show through the page surfaces */
-body{background-image:linear-gradient(rgba(247,241,232,.38),rgba(247,241,232,.38)),var(--site-bg-image)!important;background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat}
-.site-header{background:rgba(248,244,237,.72)!important}
-.hero{background:rgba(248,244,237,.48)!important}
-.benefits{background:rgba(238,230,218,.76)!important}
-.story,.ritual,.contact{background:rgba(248,244,237,.62)!important;backdrop-filter:blur(1px)}
-.collection{background:rgba(234,226,215,.68)!important}
-.cocktail-card{background:rgba(245,240,232,.88)!important}
-@media(max-width:800px){body{background-attachment:scroll}}
