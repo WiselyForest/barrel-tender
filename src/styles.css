@@ -280,3 +280,17 @@
   .collection-note{font-size:12px}
   .footer-copy,.back-top{font-size:9px}
 }
+
+
+/* Full-page BG for WEB treatment: keep content panels transparent */
+body{background-color:#f4efe7;background-image:linear-gradient(rgba(247,241,232,.34),rgba(247,241,232,.34)),url("/images/BG%20for%20WEB.png");background-size:cover;background-position:center top;background-repeat:no-repeat;background-attachment:fixed}
+.site-header{background:rgba(243,232,215,.48)!important;backdrop-filter:blur(3px)}
+.hero{height:auto;min-height:650px;background:transparent!important;padding:90px max(8vw,48px);}
+.hero-photo,.hero-overlay,.hero-visual{display:none!important}
+.hero-content{max-width:900px;text-shadow:none}
+.hero h1{max-width:100%;}
+.benefits,.story,.ritual,.collection,.contact{background:transparent!important;backdrop-filter:none!important}
+.experience{background:rgba(33,26,30,.88)}
+.cocktail-card{background:rgba(245,240,232,.94)!important}
+.footer,.legal-note{background:rgba(37,29,32,.97)}
+@media(max-width:800px){body{background-attachment:scroll}.hero{min-height:560px;padding:72px 7vw}}
