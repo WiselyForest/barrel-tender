@@ -41,9 +41,8 @@ export default function App() {
         <section className="hero" id="home">
           <div className="hero-content">
             <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED FOR MEMORIES</p>
-            <h1>Cocktail or Mocktail?<br /><em>The Choice Is Yours.</em></h1>
-            <p className="hero-copy">A thoughtfully crafted premix that makes every pour your own. Add your favourite spirit for a cocktail, or serve it alcohol-free for a refreshing mocktail.</p>
-            <p className="hero-signoff">BARrel TENDER — Crafted for Memories.</p>
+            <h1>One Premix.<br /><em>Your Kind of Pour.</em></h1>
+            <p className="hero-copy">A considered blend of flavour, made for easy entertaining. Pair it with your preferred spirit for a spirited serve, or enjoy it alcohol-free. However you pour it, make the moment yours.</p>
             <div className="hero-actions">
               <a className="gold-button" href="#cocktails">Explore the collection <span>→</span></a>
               <a className="hero-secondary" href="#contact">Enquire for your event <span>↗</span></a>
