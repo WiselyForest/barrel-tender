@@ -29,6 +29,8 @@ export default function CartCheckout() {
   const [user, setUser] = useState<any>(null);
   const [otpSent, setOtpSent] = useState(false);
   const [authEmail, setAuthEmail] = useState("");
+  const [authName, setAuthName] = useState("");
+  const [authPhone, setAuthPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [authMessage, setAuthMessage] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
@@ -126,6 +128,21 @@ export default function CartCheckout() {
       const result = await supabase.auth.verifyOtp({ email: authEmail.trim().toLowerCase(), token: otp, type: "email" });
       setAuthMessage(result.error ? result.error.message : "Email verified. You're signed in.");
       if (!result.error) {
+        const signedInUser = result.data.user;
+        if (signedInUser) {
+          const fullName = authName.trim();
+          const phone = authPhone.trim();
+          const { error: profileError } = await supabase.from("profiles").upsert(
+            { id: signedInUser.id, full_name: fullName, phone },
+            { onConflict: "id" }
+          );
+          if (profileError) {
+            setAuthMessage("Email verified, but your details could not be saved: " + profileError.message);
+            setAuthBusy(false);
+            return;
+          }
+          await supabase.auth.updateUser({ data: { full_name: fullName, phone } });
+        }
         setOtp("");
         setOtpSent(false);
         if (cart.length > 0) { setAccountPanel(false); setCheckout(true); }
@@ -186,7 +203,11 @@ export default function CartCheckout() {
             <div className="checkout-form">
               <div className="account-auth-tabs"><span className="active">EMAIL OTP SIGN IN</span></div>
               <form onSubmit={otpSent?verifyOtp:sendOtp}>
-                <label>EMAIL ADDRESS<input required type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
+                {!otpSent && <>
+                  <label>FULL NAME<input required type="text" autoComplete="name" value={authName} onChange={e=>setAuthName(e.target.value)} placeholder="Your full name"/></label>
+                  <label>PHONE NUMBER<input required type="tel" autoComplete="tel" inputMode="tel" value={authPhone} onChange={e=>setAuthPhone(e.target.value)} placeholder="+91 98765 43210"/></label>
+                </>}
+                <label>EMAIL ADDRESS<input required type="email" autoComplete="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" disabled={otpSent}/></label>
                 {otpSent && <label>6-DIGIT EMAIL CODE<input required type="text" inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} autoComplete="one-time-code" value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter 6-digit code"/></label>}
                 <button className="checkout-button" disabled={authBusy}>{authBusy?"PLEASE WAIT":otpSent?"VERIFY & SIGN IN":"SEND EMAIL CODE"}</button>
                 {otpSent && <button type="button" className="continue-button" onClick={()=>{setOtpSent(false);setOtp("");setAuthMessage("");}}>CHANGE EMAIL</button>}
