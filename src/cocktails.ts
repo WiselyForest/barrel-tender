@@ -2,7 +2,7 @@ export const cocktails = [
   {
     name: "Blush Theory",
     spirit: "Vodka",
-    flavours: "Lychee | Rose",
+    flavours: "Lychee | Rose | Cardamom",
     description: "A delicate, floral and refreshing pour with a soft, fragrant finish.",
     price: 2299,
     tone: "lychee-bloom",
