@@ -6,7 +6,7 @@ export const cocktails = [
     description: "A delicate, floral and refreshing pour with a soft, fragrant finish.",
     price: 2299,
     tone: "lychee-bloom",
-    image: "/images/Blush%20Theory%202.png",
+    image: "/images/Blush_Theory_3.png",
     number: "01",
   },
   {
@@ -16,7 +16,7 @@ export const cocktails = [
     description: "A fruity, tangy and refreshing cocktail with a subtle spicy finish.",
     price: 2299,
     tone: "pink-voltage",
-    image: "/images/Pink%20Voltage%202.png",
+    image: "/images/Pink_Voltage_3.png",
     number: "02",
   },
   {
@@ -26,7 +26,7 @@ export const cocktails = [
     description: "A tropical, juicy and aromatic cocktail with a refreshing ginger finish.",
     price: 2299,
     tone: "tropical-meltdown",
-    image: "/images/Tropical%20Meltdown%202.png",
+    image: "/images/Tropical_Meltdown_3.png",
     number: "03",
   },
   {
@@ -36,7 +36,7 @@ export const cocktails = [
     description: "A crisp, aromatic and vibrant cocktail with a refreshing botanical finish.",
     price: 2299,
     tone: "golden-mirage",
-    image: "/images/Electric%20Dusk%202.png",
+    image: "/images/Electric_Dusk_3.png",
     number: "04",
   },
 ] as const;
