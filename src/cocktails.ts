@@ -2,7 +2,7 @@ export const cocktails = [
   {
     name: "Blush Theory",
     spirit: "Vodka",
-    flavours: "Lychee and rose.",
+    flavours: "Lychee | Rose",
     description: "A delicate, floral and refreshing pour with a soft, fragrant finish.",
     price: 2299,
     tone: "lychee-bloom",
@@ -22,7 +22,7 @@ export const cocktails = [
   {
     name: "Tropical Meltdown",
     spirit: "Vodka",
-    flavours: "Mango, passionfruit, lychee and ginger.",
+    flavours: "Mango | Passionfruit | Lychee | Ginger",
     description: "A tropical, juicy and aromatic cocktail with a refreshing ginger finish.",
     price: 2299,
     tone: "tropical-meltdown",
@@ -32,7 +32,7 @@ export const cocktails = [
   {
     name: "Electric Dusk",
     spirit: "Gin",
-    flavours: "Blue curaçao, tonic and rosemary.",
+    flavours: "Blue Curaçao | Tonic | Rosemary",
     description: "A crisp, aromatic and vibrant cocktail with a refreshing botanical finish.",
     price: 2299,
     tone: "golden-mirage",
