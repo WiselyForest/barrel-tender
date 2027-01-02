@@ -10,16 +10,6 @@ export const cocktails = [
     number: "01",
   },
   {
-    name: "Pink Voltage",
-    spirit: "Vodka",
-    flavours: "Pink Guava | Strawberry & Lime | Jalapeño",
-    description: "A fruity, tangy and refreshing cocktail with a subtle spicy finish.",
-    price: 2299,
-    tone: "pink-voltage",
-    image: "/images/Pink_Voltage_3.png",
-    number: "02",
-  },
-  {
     name: "Tropical Meltdown",
     spirit: "Vodka",
     flavours: "Mango | Passionfruit | Lychee | Ginger",
@@ -27,6 +17,16 @@ export const cocktails = [
     price: 2299,
     tone: "tropical-meltdown",
     image: "/images/Tropical_Meltdown_3.png",
+    number: "02",
+  },
+  {
+    name: "Pink Voltage",
+    spirit: "Vodka",
+    flavours: "Pink Guava | Strawberry & Lime | Jalapeño",
+    description: "A fruity, tangy and refreshing cocktail with a subtle spicy finish.",
+    price: 2299,
+    tone: "pink-voltage",
+    image: "/images/Pink_Voltage_3.png",
     number: "03",
   },
   {
