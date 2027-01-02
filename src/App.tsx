@@ -42,7 +42,7 @@ export default function App() {
           <div className="hero-content">
             <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED FOR MEMORIES</p>
             <h1>Cocktail or Mocktail?<br /><em>The Choice Is Yours.</em></h1>
-            <p className="hero-copy">One thoughtfully curated premix, multiple ways to enjoy. Add your favourite spirit or pair it with a non-alcoholic mixer to create a drink that suits your taste.</p>
+            <p className="hero-copy">A thoughtfully crafted premix that makes every pour your own. Add your favourite spirit for a cocktail, or serve it alcohol-free for a refreshing mocktail.</p>
             <p className="hero-signoff">BARrel TENDER — Crafted for Memories.</p>
             <div className="hero-actions">
               <a className="gold-button" href="#cocktails">Explore the collection <span>→</span></a>
@@ -55,10 +55,10 @@ export default function App() {
           </div>
         </section>
 
-        <section className="benefits" aria-label="About the cocktail mixes">
-          <div><span className="benefit-icon">01</span><strong>Non-alcoholic mixes</strong><small>Alcohol is not included.</small></div>
-          <div><span className="benefit-icon">02</span><strong>Your spirit, your choice</strong><small>Add your preferred spirit separately.</small></div>
-          <div><span className="benefit-icon">03</span><strong>Made for gatherings</strong><small>Bring the cocktail moment to your table.</small></div>
+        <section className="benefits" aria-label="Ways to enjoy our premixes">
+          <div><span className="benefit-icon">01</span><strong>Cocktail or mocktail</strong><small>One premix, two ways to enjoy.</small></div>
+          <div><span className="benefit-icon">02</span><strong>Your pour, your choice</strong><small>Add a spirit or keep it alcohol-free.</small></div>
+          <div><span className="benefit-icon">03</span><strong>Made for every gathering</strong><small>Something for every taste at the table.</small></div>
         </section>
 
         <section className="story section" id="story">
@@ -67,7 +67,7 @@ export default function App() {
             <h2>Good evenings<br />deserve <em>great pours.</em></h2>
             <div className="story-copy">
               <p>We believe the best gatherings are never just about what is in the glass. They are about the people around it, the conversations that linger and the memories that follow.</p>
-              <p>Barrel Tender brings a considered cocktail experience to your table, so you can spend less time hosting and more time being there.</p>
+              <p>BARrel TENDER brings a considered drinking experience to your table, with versatile premixes that let everyone enjoy the moment their own way.</p>
               <a className="underlink" href="#experience">Discover the experience <span>↗</span></a>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function App() {
             ))}
           </div>
           <p className="collection-note"><strong>NEW YEAR OFFER: BUY 1, GET 1 FREE.</strong> Add any two jars to your cart and one is on us.</p>
-          <p className="collection-note">Alcohol is not included. Add your preferred spirit separately.</p>
+          <p className="collection-note">Enjoy each premix with your preferred spirit or serve it alcohol-free as a mocktail. Alcohol is not included.</p>
           <p className="collection-note">For availability and ordering, contact the BARrel TENDER team.</p>
         </section>
 
@@ -129,9 +129,9 @@ export default function App() {
         <section className="contact section" id="contact">
           <div className="section-label">05 / START A CONVERSATION</div>
           <div className="contact-layout">
-            <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For orders, event enquiries, collaborations and all things cocktail, message us on WhatsApp, email our team or follow along on Instagram.</p></div>
+            <div><h2>Let's make it<br/><em>a memorable one.</em></h2><p className="contact-intro">For orders, event enquiries, collaborations and all things cocktails and mocktails, message us on WhatsApp, email our team or follow along on Instagram.</p></div>
             <div className="contact-panel">
-              <a className="contact-action whatsapp-action" href="https://wa.me/919482769987?text=Hi%20Barrel%20Tender!%20I%27d%20like%20to%20enquire%20about%20your%20cocktails." target="_blank" rel="noopener noreferrer"><span>WHATSAPP / QUICK ENQUIRY</span><strong>Chat with our team</strong><b>↗</b></a>
+              <a className="contact-action whatsapp-action" href="https://wa.me/919482769987?text=Hi%20Barrel%20Tender!%20I%27d%20like%20to%20enquire%20about%20your%20premixes." target="_blank" rel="noopener noreferrer"><span>WHATSAPP / QUICK ENQUIRY</span><strong>Chat with our team</strong><b>↗</b></a>
               <a className="contact-action instagram-action" href="https://www.instagram.com/barrel_tender?hvrq=MWNmbHNlMzF6ZzNpdA==" target="_blank" rel="noopener noreferrer"><span>INSTAGRAM / FOLLOW US</span><strong>@barrel_tender</strong><b>↗</b></a>
               <a href="mailto:info.barreltender@gmail.com"><span>EMAIL</span><strong>info.barreltender@gmail.com</strong><b>↗</b></a>
             </div>
