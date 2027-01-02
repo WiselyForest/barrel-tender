@@ -42,7 +42,7 @@ export default function App() {
           <div className="hero-content">
             <p className="kicker"><span /> BARrel TENDER <span className="kicker-star">✦</span> CRAFTED FOR MEMORIES</p>
             <h1>One Premix.<br /><em>Your Kind of Pour.</em></h1>
-            <p className="hero-copy">A considered blend of flavour, made for easy entertaining. Pair it with your preferred spirit for a spirited serve, or enjoy it alcohol-free. However you pour it, make the moment yours.</p>
+            <p className="hero-copy">Crafted to bring people together, our signature blends make every pour an experience. Enjoy them with your spirit of choice or let the flavours shine on their own.</p>
             <div className="hero-actions">
               <a className="gold-button" href="#cocktails">Explore the collection <span>→</span></a>
               <a className="hero-secondary" href="#contact">Enquire for your event <span>↗</span></a>
