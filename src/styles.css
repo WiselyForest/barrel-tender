@@ -351,3 +351,129 @@ body{color:var(--ink);background-color:var(--paper)}
  .ritual-steps article,.ritual-steps article+article{padding:22px 18px;border-left:0}
  .ritual-steps article+article{border-top:1px solid rgba(235,216,185,.38)}
 }
+
+
+/* Final site-wide visual system: consistent type, surfaces and accessible contrast */
+:root{
+  --paper:#f3ede3;
+  --ink:#29211d;
+  --plum:#50313e;
+  --gold:#ad8954;
+  --muted:#62574e;
+  --line:#d7c8b3;
+}
+html,body{font-family:"Manrope",sans-serif;color:var(--ink)}
+body{
+ background-color:var(--paper);
+ background-image:linear-gradient(rgba(243,237,227,.58),rgba(243,237,227,.58)),url("/images/BG%20for%20WEB.png");
+ background-size:cover;background-position:center top;background-repeat:no-repeat;background-attachment:fixed;
+}
+h1,h2,h3,h4,.wordmark-main,.card-bottom strong,.cart-empty,.payment-qr-card h3{
+ font-family:"Cormorant Garamond",serif;
+}
+p,small,label,input,textarea,select,button,a,summary{font-family:"Manrope",sans-serif}
+.site-header{background:rgba(247,242,234,.97)!important;border-bottom:1px solid #d7c8b3;backdrop-filter:blur(12px)}
+.topline{background:#29211d;color:#f3e8d8}
+.navigation>a:not(.nav-button){color:#382d27}
+.nav-button{background:#29211d;color:#f7efe5;border-color:#ad8954}
+.nav-button span{color:#dfc18e}
+.hero{background:transparent!important;min-height:clamp(600px,78vh,760px);padding:clamp(34px,5vw,72px)}
+.hero-content{
+ max-width:760px;padding:clamp(32px,5vw,64px);
+ background:rgba(247,242,234,.94);border:1px solid rgba(173,137,84,.38);
+ box-shadow:0 18px 55px rgba(39,29,23,.12);color:#29211d;
+}
+.hero .kicker,.section-label{color:#80633f}
+.hero h1{color:#29211d;line-height:1.02}
+.hero h1 em{color:#987447}
+.hero-copy{font:400 clamp(16px,1.35vw,19px)/1.75 "Manrope",sans-serif;color:#51463d;max-width:610px}
+.hero .gold-button{background:#29211d;color:#fff8ef;border-color:#ad8954;font:600 12px "Manrope",sans-serif;letter-spacing:.7px}
+.hero .hero-secondary{background:#fffaf2;color:#382d27;border-color:#a98a5b;font:600 12px "Manrope",sans-serif}
+.benefits{background:#29211d;color:#f7efe5;border-top:1px solid #ad8954}
+.benefit-icon{color:#d7b77e}
+.benefits strong{color:#fff8ef;font:500 18px "Cormorant Garamond",serif}
+.benefits small{color:#dfd2c1}
+.section.story,.section.contact{
+ background:rgba(247,242,234,.92);backdrop-filter:blur(7px);
+}
+.story h2,.collection h2,.contact h2,.ritual-heading h2,.experience h2{
+ color:#29211d;font-weight:500;
+}
+.story h2 em,.contact h2 em,.collection h2 em,.ritual-heading h2 em{color:#795064}
+.story-copy p,.contact-intro,.collection-head>p{color:#51473f;font-size:15px;line-height:1.85}
+.underlink{color:#654b35;border-color:#ad8954;font-weight:600}
+.collection{
+ background:rgba(232,222,208,.94)!important;backdrop-filter:blur(6px);
+}
+.collection .section-label{color:#75583a}
+.cocktail-card{
+ background:#fbf8f2!important;border:1px solid #d9cbb8;
+ box-shadow:0 12px 35px rgba(48,35,25,.10);
+}
+.cocktail-details{color:#29211d}
+.spirit{color:#795f3f;font-weight:700}
+.cocktail-details h3{color:#29211d;font-weight:600}
+.drink-description,.drink-flavour-description,.drink-meta p,.drink-flavours>p{color:#51473f}
+.drink-meta p span,.drink-flavours summary{color:#785d3e}
+.card-bottom{border-color:#ded2c2}
+.card-bottom strong{color:#29211d}
+.card-bottom a{color:#634254;font-weight:700}
+.add-cart-button{background:#29211d;color:#fff8ef;font-weight:700}
+.add-cart-button:hover{background:#50313e}
+.collection-note{color:#51473f}
+.ritual{
+ background:rgba(49,34,34,.94)!important;color:#fff8ef;position:relative;isolation:isolate;
+}
+.ritual:before{display:none}
+.ritual-heading h2{color:#fff8ef}
+.ritual-heading h2 em{color:#e0c18d}
+.ritual-heading>p{color:#e6d9c9;font-size:14px;line-height:1.85}
+.ritual-steps{border-color:rgba(224,193,141,.55)}
+.ritual-steps article{background:rgba(35,26,27,.88);border-color:rgba(224,193,141,.4)}
+.ritual-steps article>span{color:#e0c18d}
+.ritual-steps h3{color:#fff8ef}
+.ritual-steps p{color:#eee3d6}
+.experience{
+ background:linear-gradient(125deg,#2c2025 0%,#50313e 58%,#34232b 100%)!important;
+ color:#fff8ef;
+}
+.experience h2{color:#fff8ef}
+.experience-inner>p:not(.section-label){color:#eee2d6}
+.light-label{color:#e0c18d}
+.outline-button{background:transparent;color:#fff8ef;border-color:#d9bb8a;font:600 11px "Manrope",sans-serif}
+.contact-panel{background:#fffaf3;border:1px solid #d7c8b3}
+.contact-panel a span,.contact-numbers>span{color:#80633f}
+.contact-panel a strong,.contact-numbers>strong{color:#29211d}
+.social-follow{background:#29211d;border:1px solid #ad8954}
+.footer{background:#29211d;color:#f7efe5;border-top:1px solid #ad8954}
+.legal-note{background:#211a18;color:#cbbba7}
+.cart-backdrop{background:rgba(25,18,16,.62);backdrop-filter:blur(5px)}
+.cart-drawer{background:#f5efe6;color:#29211d}
+.cart-heading h2{color:#29211d}
+.cart-note,.checkout-summary p,.cart-item-info>span{color:#5b5047}
+.checkout-form label{color:#765b3b}
+.checkout-form input,.checkout-form textarea,.checkout-form select{background:#fffdf9;color:#29211d;border-color:#cdbda7}
+.checkout-button{background:#29211d;color:#fff8ef}
+.payment-qr-card{background:#fffdf9;border-color:#d7c8b3}
+.payment-qr-card h3{color:#29211d}
+:focus-visible{outline:2px solid #9c7542;outline-offset:3px}
+@media(max-width:800px){
+ body{background-attachment:scroll}
+ .hero{min-height:0;padding:28px 6vw 42px}
+ .hero-content{width:100%;padding:30px 25px}
+ .hero-copy{font-size:16px;line-height:1.75}
+ .navigation{background:#f7f2ea}
+ .section.story,.section.contact{padding:68px 7vw}
+ .ritual-steps article{background:rgba(35,26,27,.94)}
+}
+@media(max-width:560px){
+ .hero{padding:18px 16px 30px}
+ .hero-content{padding:27px 21px}
+ .hero h1{font-size:clamp(43px,12vw,58px)}
+ .hero-copy{font-size:15px}
+ .story h2,.collection h2,.contact h2,.ritual-heading h2{font-size:clamp(42px,12vw,52px)}
+ .cocktail-details h3{font-size:32px}
+ .drink-description,.drink-flavour-description{font-size:14px}
+ .ritual-steps p{font-size:13px}
+ .cart-drawer{background:#f5efe6}
+}
