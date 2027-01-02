@@ -102,14 +102,9 @@ export default function App() {
                 <div className="cocktail-details">
                   <p className="spirit">Pairs with {drink.spirit}</p>
                   <h3>{drink.name}</h3>
+                  <p className="drink-flavour-description">{drink.flavours}</p>
                   <p className="drink-description">{drink.description}</p>
                   <p className="serving-note">Approx. 12–15 serves per jar · Non-alcoholic mix</p>
-                  <div className="drink-meta">
-                    <details className="drink-flavours">
-                      <summary>FLAVOUR NOTES <span>＋</span></summary>
-                      <p>{drink.flavours}</p>
-                    </details>
-                  </div>
                   <div className="card-bottom"><strong>₹{drink.price.toLocaleString("en-IN")}</strong><button className="add-cart-button" onClick={() => window.dispatchEvent(new CustomEvent("barrel:add-to-cart", { detail: { name: drink.name } }))}>ADD TO CART <span>＋</span></button></div>
                 </div>
               </article>
@@ -147,9 +142,6 @@ export default function App() {
         </section>
       </main>
 
-
-
-      {/* Shopping cart and QR checkout */}
       <CartCheckout />
 
       <footer className="footer">
