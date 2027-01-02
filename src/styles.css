@@ -331,3 +331,23 @@ body{color:var(--ink);background-color:var(--paper)}
   .checkout-form input,.checkout-form textarea,.checkout-form select{min-height:56px;font-size:16px}
   .cart-total strong{font-size:34px}
 }
+
+
+/* Ritual steps: enforce readable contrast over the cocktail photography */
+.ritual{background:transparent!important;position:relative;isolation:isolate}
+.ritual:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,27,25,.34),rgba(38,27,25,.48));z-index:-1;pointer-events:none}
+.ritual-steps{border-top:1px solid rgba(235,216,185,.58);border-bottom:1px solid rgba(235,216,185,.58)}
+.ritual-steps article{padding:28px 30px 30px;background:rgba(43,31,30,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ritual-steps article+article{border-left:1px solid rgba(235,216,185,.38)}
+.ritual-steps article>span{color:#e0c28f;font:600 10px "Manrope",sans-serif;letter-spacing:1.8px}
+.ritual-steps h3{color:#fff8ee;font:500 36px/1.1 "Cormorant Garamond",serif;margin:18px 0 10px}
+.ritual-steps p{color:#f0e6d8;font:400 14px/1.75 "Manrope",sans-serif;max-width:270px}
+@media(max-width:800px){
+ .ritual-steps article{padding:24px 20px}
+ .ritual-steps h3{font-size:31px}
+ .ritual-steps p{font-size:13px}
+}
+@media(max-width:480px){
+ .ritual-steps article,.ritual-steps article+article{padding:22px 18px;border-left:0}
+ .ritual-steps article+article{border-top:1px solid rgba(235,216,185,.38)}
+}
