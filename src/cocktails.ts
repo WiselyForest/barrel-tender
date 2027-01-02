@@ -12,7 +12,7 @@ export const cocktails = [
   {
     name: "Pink Voltage",
     spirit: "Vodka",
-    flavours: "Pink guava, strawberry, lime and jalapeño.",
+    flavours: "Pink Guava | Strawberry & Lime | Jalapeño",
     description: "A fruity, tangy and refreshing cocktail with a subtle spicy finish.",
     price: 2299,
     tone: "pink-voltage",
