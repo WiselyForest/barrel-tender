@@ -113,7 +113,7 @@ export default function App() {
           </div>
           <p className="collection-note"><strong>NEW YEAR OFFER: BUY 1, GET 1 FREE.</strong> Add any two jars to your cart and one is on us.</p>
           <p className="collection-note">Alcohol is not included. Add your preferred spirit separately.</p>
-          <p className="collection-note">For availability and ordering, contact the Barrel Tender team.</p>
+          <p className="collection-note">For availability and ordering, contact the BARrel TENDER team.</p>
         </section>
 
         <section className="experience section" id="experience">
