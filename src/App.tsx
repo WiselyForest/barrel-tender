@@ -97,10 +97,10 @@ export default function App() {
                   <img className="product-photo" src={drink.image} alt={`Original flavor artwork for ${drink.name}: ${drink.flavours}`} loading="lazy" decoding="async" />
                   <div className="product-photo-shade" />
                   <div className="visual-number">{drink.number}</div>
-                  <div className="visual-caption">{drink.spirit} pairing</div>
+                  <div className="visual-caption">OUR SUGGESTED PAIRING · {drink.spirit}</div>
                 </div>
                 <div className="cocktail-details">
-                  <p className="spirit">Pairs with {drink.spirit}</p>
+                  <p className="spirit">Our suggested pairing · {drink.spirit}</p>
                   <h3>{drink.name}</h3>
                   <p className="drink-flavour-description">{drink.flavours}</p>
                   <p className="drink-description">{drink.description}</p>
@@ -110,7 +110,7 @@ export default function App() {
               </article>
             ))}
           </div>
-          <p className="collection-note">Enjoy each premix with your preferred spirit or serve it alcohol-free as a mocktail. Alcohol is not included.</p>
+          <p className="collection-note">Our spirit pairings are recommendations, not rules. Enjoy each premix with the spirit of your choice, or serve it alcohol-free as a mocktail. Alcohol is not included.</p>
           <p className="collection-note">For availability and ordering, contact the BARrel TENDER team.</p>
         </section>
 
