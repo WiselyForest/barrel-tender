@@ -97,7 +97,6 @@ export default function App() {
                   <img className="product-photo" src={drink.image} alt={`Original flavor artwork for ${drink.name}: ${drink.flavours}`} loading="lazy" decoding="async" />
                   <div className="product-photo-shade" />
                   <div className="visual-number">{drink.number}</div>
-                  <div className="visual-caption">OUR SUGGESTED PAIRING · {drink.spirit}</div>
                 </div>
                 <div className="cocktail-details">
                   <p className="spirit">Our suggested pairing · {drink.spirit}</p>
