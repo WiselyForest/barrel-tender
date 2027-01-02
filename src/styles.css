@@ -209,3 +209,74 @@
 
 /* Hero brand sign-off for the cocktail-or-mocktail message */
 .hero-signoff{margin:-17px 0 27px;color:#a18459;font-size:10px;letter-spacing:1.1px;font-weight:600}
+
+
+/* Readability pass: larger, more comfortable typography across desktop and mobile */
+.topline{font-size:9px}
+.wordmark-sub,.brand-type .wordmark-sub{font-size:8px}
+.navigation{font-size:14px;gap:clamp(16px,2vw,30px)}
+.nav-button{font-size:12px}
+.hero h1{font-size:clamp(52px,5.3vw,76px)}
+.hero-copy{font-size:19px;line-height:1.7}
+.hero .hero-copy{font-size:19px;line-height:1.7}
+.hero .gold-button,.hero .hero-secondary{font-size:13px}
+.kicker,.section-label{font-size:11px}
+.story h2,.collection h2,.contact h2{font-size:clamp(52px,5.3vw,76px)}
+.story-copy p,.contact-intro{font-size:15px;line-height:1.85}
+.underlink{font-size:12px}
+.collection-head>p{font-size:13px}
+.visual-number,.visual-caption{font-size:11px}
+.spirit{font-size:11px;letter-spacing:1.35px}
+.cocktail-details h3{font-size:clamp(36px,2.7vw,42px);line-height:1.12}
+.drink-description,.drink-flavour-description{font-size:15px;line-height:1.7}
+.drink-meta p{font-size:14px;line-height:1.6}
+.drink-meta p span{font-size:9px}
+.drink-flavours summary{font-size:11px}
+.drink-flavours>p{font-size:14px;line-height:1.7}
+.card-bottom strong{font-size:28px}
+.card-bottom a{font-size:10px}
+.add-cart-button{font-size:11px;padding:13px 17px}
+.collection-note{font-size:12px;line-height:1.7}
+.benefits strong{font-size:17px}
+.benefits small{font-size:12px;line-height:1.6}
+.ritual-heading>p{font-size:15px}
+.ritual-steps article>span{font-size:11px}
+.ritual-steps h3{font-size:32px}
+.ritual-steps p{font-size:14px;line-height:1.75}
+.experience-inner>p:not(.section-label){font-size:14px;line-height:1.9}
+.hero-image-caption span{font-size:10px}
+.hero-image-caption strong{font-size:29px}
+.social-follow-copy>span{font-size:10px}
+.social-follow-copy>p{font-size:12px}
+.social-follow-link{font-size:11px}
+.contact-panel a span,.contact-numbers>span{font-size:9px}
+.contact-panel a strong,.contact-numbers>strong{font-size:14px}
+.footer-copy,.back-top{font-size:10px}
+.serving-note{font-size:12px;line-height:1.7}
+@media(max-width:800px){
+  .navigation{font-size:14px}
+  .nav-button{font-size:12px}
+  .hero h1{font-size:clamp(48px,8vw,66px)}
+  .hero-copy,.hero .hero-copy{font-size:17px;line-height:1.75}
+  .story h2,.contact h2{font-size:52px}
+  .collection h2{font-size:52px}
+  .cocktail-details h3{font-size:36px}
+  .drink-description,.drink-flavour-description{font-size:15px}
+  .benefits strong{font-size:15px}
+  .benefits small{font-size:12px}
+  .ritual-heading h2{font-size:52px}
+  .ritual-steps h3{font-size:29px}
+  .ritual-steps p{font-size:14px}
+}
+@media(max-width:560px){
+  .topline{font-size:8px}
+  .hero-copy,.hero .hero-copy{font-size:16px;line-height:1.75}
+  .hero .kicker{font-size:9px}
+  .hero h1{font-size:clamp(44px,11vw,58px)}
+  .cocktail-details h3{font-size:34px}
+  .drink-description,.drink-flavour-description{font-size:14px}
+  .drink-meta p{font-size:13px}
+  .drink-flavours summary{font-size:11px}
+  .collection-note{font-size:12px}
+  .footer-copy,.back-top{font-size:9px}
+}
